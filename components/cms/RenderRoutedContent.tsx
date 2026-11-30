@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { defaultJSXConverters, RichText } from "@payloadcms/richtext-lexical/react";
 import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical";
+import { resolveFeaturedImage } from "@/lib/cms/featured-image";
 import type { RoutedContent } from "@/lib/cms/query";
 import { contentImageAlt, humanizeFilename } from "@/lib/seo";
 
@@ -139,12 +140,10 @@ export default function RenderRoutedContent({
   standalone?: boolean;
 }) {
   const layout = Array.isArray(doc.layout) ? (doc.layout as LayoutBlock[]) : [];
-  type ImageDoc = { url?: string | null; alt?: string | null };
-  const asImage = (value: unknown): ImageDoc | null =>
-    value && typeof value === "object" && (value as ImageDoc).url ? (value as ImageDoc) : null;
-  const featured =
-    asImage(doc.featuredImage) ?? asImage(doc.meta?.image);
-  const featuredUrl = standalone && featured ? featured.url : null;
+  const featured = standalone
+    ? resolveFeaturedImage(doc.featuredImage, doc.meta?.image)
+    : null;
+  const featuredUrl = featured?.url ?? null;
   const hasH1 = layout.some((b) => b.blockType === "heading" && b.tag === "h1");
 
   return (

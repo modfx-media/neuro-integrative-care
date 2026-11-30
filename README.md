@@ -6,10 +6,12 @@ Next.js App Router marketing site with Payload CMS 3 as the content data plane. 
 
 ```bash
 cp .env.example .env.local
-# Set PAYLOAD_SECRET, DATABASE_URL (Neon pooled), PREVIEW_SECRET
+# Set PAYLOAD_SECRET, DATABASE_URL (Neon dev branch, pooled — never production), PREVIEW_SECRET
 npm install
 npm run dev
 ```
+
+`DATABASE_URL` must be a Neon dev branch. Do not point local dev at the production database. Payload schema push is off unless you set `PAYLOAD_PUSH=true`, and it stays off on Vercel even then. Opt in only against that dev branch.
 
 - Site: [http://localhost:3000](http://localhost:3000)
 - Admin: [http://localhost:3000/admin](http://localhost:3000/admin)

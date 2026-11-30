@@ -96,7 +96,7 @@ app/
 
 \- \`payload.config.ts\` at repo root. \`secret: process.env.PAYLOAD\_SECRET\`.  
 \- Prefer pooled \`DATABASE\_URL\` (\`\*-pooler.\*\`). Direct \`DATABASE\_URL\_UNPOOLED\` (port 5432\) times out on many networks.  
-\- Local \+ Vercel: \`vercelPostgresAdapter({ forceUseVercelPostgres: true, push: false on Vercel/import })\`.  
+\- Local \+ Vercel: \`vercelPostgresAdapter({ forceUseVercelPostgres: true, push: PAYLOAD_PUSH === 'true' && !VERCEL })\`. Push is opt-in and always off on Vercel. Local \`DATABASE_URL\` is a Neon dev branch, never production.  
 \- \`serverExternalPackages\`: \`pg\`, \`@payloadcms/db-vercel-postgres\`, \`@neondatabase/serverless\`, \`@vercel/postgres\`.
 
 \#\# Step 3 — Collections that actually save

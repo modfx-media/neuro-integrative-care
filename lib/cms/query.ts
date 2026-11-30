@@ -3,6 +3,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import { cmsConfigured, withCMS } from "@/lib/cms/safe";
 import { normalizePath } from "@/lib/cms/path";
+import { withFeaturedImageQueryFallback } from "@/lib/cms/post-query";
 
 export type RoutedContent = {
   collection: "pages" | "posts";
@@ -55,11 +56,19 @@ export async function queryRoutedContentByPath(
       return { collection: "pages", doc: page as RoutedContent["doc"] };
     }
 
-    const posts = await payload.find({
-      collection: "posts",
-      where: { path: { equals: normalized } },
-      ...common,
-    });
+    // depth 2 selects and populates featuredImage. A failure there used to be
+    // swallowed as "no document", which 404'd every CMS-only post.
+    const posts = await withFeaturedImageQueryFallback((query) =>
+      payload.find({
+        collection: "posts",
+        where: { path: { equals: normalized } },
+        limit: common.limit,
+        draft: common.draft,
+        overrideAccess: common.overrideAccess,
+        depth: query.depth,
+        ...(query.select ? { select: query.select } : {}),
+      }),
+    );
     const post = posts.docs[0];
     if (post) {
       return { collection: "posts", doc: post as RoutedContent["doc"] };
