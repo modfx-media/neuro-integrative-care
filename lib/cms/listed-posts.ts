@@ -1,5 +1,7 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
+import { cmsImage } from "@/lib/cms/featured-image";
+import { withFeaturedImageQueryFallback } from "@/lib/cms/post-query";
 import { cmsConfigured, withCMS } from "@/lib/cms/safe";
 import { contentImageAlt } from "@/lib/seo";
 
@@ -17,7 +19,11 @@ export const DEFAULT_BLOG_CARD_IMAGE = "/images/virtual-program.webp";
 
 type PayloadLike = Awaited<ReturnType<typeof getPayload>>;
 
-async function findPublishedDocs(payload: PayloadLike, depth: number) {
+async function findPublishedDocs(
+  payload: PayloadLike,
+  depth: number,
+  select?: { featuredImage: false },
+) {
   const docs: unknown[] = [];
   let page = 1;
   for (;;) {
@@ -30,6 +36,7 @@ async function findPublishedDocs(payload: PayloadLike, depth: number) {
       page,
       sort: "-publishedOn",
       where: { _status: { equals: "published" } },
+      ...(select ? { select } : {}),
     });
     docs.push(...res.docs);
     if (!res.hasNextPage || page >= 50) break;
@@ -43,15 +50,13 @@ export async function getCmsPublishedPosts(): Promise<CmsListedPost[]> {
   if (!cmsConfigured()) return [];
   return withCMS(async () => {
     const payload = await getPayload({ config });
-    let docs: unknown[];
-    try {
-      docs = await findPublishedDocs(payload, 1);
-    } catch (error) {
-      // A broken media relation (for example a missing media._objectkey column)
-      // must not drop every published post back to the hardcoded list.
-      console.error("[cms] published posts query failed while populating media; retrying without relations", error);
-      docs = await findPublishedDocs(payload, 0);
-    }
+    // Same failure mode as the post page: selecting or populating featuredImage
+    // must not drop the published list. depth 0 still selects the column, so the
+    // last attempt omits the field.
+    const docs = await withFeaturedImageQueryFallback(
+      (query) => findPublishedDocs(payload, query.depth, query.select),
+      1,
+    );
     return docs
       .map((doc) => {
         const d = doc as unknown as {
@@ -62,11 +67,8 @@ export async function getCmsPublishedPosts(): Promise<CmsListedPost[]> {
           featuredImage?: { url?: string | null; alt?: string | null } | number | null;
           meta?: { description?: string | null; image?: { url?: string | null; alt?: string | null } | number | null } | null;
         };
-        const fi = d.featuredImage && typeof d.featuredImage === "object" ? d.featuredImage : null;
-        const mi =
-          d.meta?.image && typeof d.meta.image === "object"
-            ? (d.meta.image as { url?: string | null; alt?: string | null })
-            : null;
+        const fi = cmsImage(d.featuredImage);
+        const mi = cmsImage(d.meta?.image);
         const image = fi?.url ?? mi?.url ?? null;
         return {
           slug: d.slug ?? "",
