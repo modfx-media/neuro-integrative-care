@@ -8,12 +8,15 @@ import {
   type ReactNode,
 } from "react";
 import { X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import {
   GHL_LEAD_FORM_HEIGHT,
   GHL_LEAD_FORM_ID,
   GHL_LEAD_FORM_NAME,
   GHL_LEAD_FORM_TITLE,
+  LP_THANK_YOU_PATH,
+  LP_VIDEO_PATH,
 } from "@/lib/ghl-form";
 
 interface LeadFormModalContextValue {
@@ -39,14 +42,21 @@ export function LeadFormModalProvider({
   formHeight = GHL_LEAD_FORM_HEIGHT,
   formName = GHL_LEAD_FORM_NAME,
   formTitle = GHL_LEAD_FORM_TITLE,
+  embedKind = "form",
 }: {
   children: ReactNode;
   formId?: string;
   formHeight?: number;
   formName?: string;
   formTitle?: string;
+  embedKind?: "form" | "survey";
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname() ?? "";
+  // form_embed.js claims the first iframe on the page (id ghl_embed___1)
+  // and hides it. The thank-you page's Practice Better calendar is an
+  // iframe, so skip the GHL script there.
+  const loadFormEmbed = !pathname.endsWith("/thank-you");
 
   useEffect(() => {
     if (!isOpen) return;
@@ -85,6 +95,21 @@ export function LeadFormModalProvider({
       try {
         const target = new URL(redirectUrl, window.location.href);
         if (target.origin !== window.location.origin) return;
+        // GHL is still configured to the thank-you URL. After the LP survey,
+        // send people to the program video first; the video page CTA then
+        // continues to the calendar. If they submit again from the video
+        // page, let thank-you through so they can pick a time.
+        const onOfferPage = pathname === "/free-discovery-call";
+        const headingToThankYou =
+          target.pathname === LP_THANK_YOU_PATH ||
+          target.pathname.endsWith(LP_THANK_YOU_PATH);
+        if (onOfferPage && headingToThankYou) {
+          const next = new URL(LP_VIDEO_PATH, window.location.origin);
+          next.search = target.search;
+          next.hash = target.hash;
+          window.location.assign(next.href);
+          return;
+        }
         window.location.assign(target.href);
       } catch {
         // Malformed URL — ignore rather than risk an unsafe navigation.
@@ -92,7 +117,7 @@ export function LeadFormModalProvider({
     }
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, []);
+  }, [pathname]);
 
   function open() {
     const fbq = (window as { fbq?: (...args: unknown[]) => void }).fbq;
@@ -138,39 +163,53 @@ export function LeadFormModalProvider({
             </div>
 
             <div className="flex-1 overflow-y-auto bg-paper-2 p-2 sm:p-4">
-              <iframe
-                src={`https://api.leadconnectorhq.com/widget/form/${formId}`}
-                style={{
-                  width: "100%",
-                  height: `${formHeight}px`,
-                  border: "none",
-                  borderRadius: "8px",
-                }}
-                id={`inline-${formId}`}
-                data-layout="{'id':'INLINE'}"
-                data-trigger-type="alwaysShow"
-                data-trigger-value=""
-                data-activation-type="alwaysActivated"
-                data-activation-value=""
-                data-deactivation-type="neverDeactivate"
-                data-deactivation-value=""
-                data-form-name={formName}
-                data-height={String(formHeight)}
-                data-layout-iframe-id={`inline-${formId}`}
-                data-form-id={formId}
-                data-cookie-consent="true"
-                data-cookie-consent-provider="auto"
-                title={formTitle}
-              />
+              {embedKind === "survey" ? (
+                <iframe
+                  src={`https://api.leadconnectorhq.com/widget/survey/${formId}`}
+                  style={{ border: "none", width: "100%", height: `${formHeight}px` }}
+                  scrolling="no"
+                  id={formId}
+                  title={formTitle}
+                  data-cookie-consent="true"
+                  data-cookie-consent-provider="auto"
+                />
+              ) : (
+                <iframe
+                  src={`https://api.leadconnectorhq.com/widget/form/${formId}`}
+                  style={{
+                    width: "100%",
+                    height: `${formHeight}px`,
+                    border: "none",
+                    borderRadius: "8px",
+                  }}
+                  id={`inline-${formId}`}
+                  data-layout="{'id':'INLINE'}"
+                  data-trigger-type="alwaysShow"
+                  data-trigger-value=""
+                  data-activation-type="alwaysActivated"
+                  data-activation-value=""
+                  data-deactivation-type="neverDeactivate"
+                  data-deactivation-value=""
+                  data-form-name={formName}
+                  data-height={String(formHeight)}
+                  data-layout-iframe-id={`inline-${formId}`}
+                  data-form-id={formId}
+                  data-cookie-consent="true"
+                  data-cookie-consent-provider="auto"
+                  title={formTitle}
+                />
+              )}
             </div>
           </div>
         </div>
       )}
 
-      <Script
-        src="https://link.msgsndr.com/js/form_embed.js"
-        strategy="lazyOnload"
-      />
+      {loadFormEmbed ? (
+        <Script
+          src="https://link.msgsndr.com/js/form_embed.js"
+          strategy="lazyOnload"
+        />
+      ) : null}
     </LeadFormModalContext.Provider>
   );
 }
