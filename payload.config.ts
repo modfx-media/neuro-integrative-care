@@ -16,13 +16,9 @@ import { normalizePath } from "./lib/cms/path";
 
 import { scheduledPublishPlugin } from "./scheduled-publish";
 import { blobUniqueClientUploads } from "./lib/cms/blob-unique-upload";
+import { payloadSchemaPushEnabled } from "./lib/cms/schema-push";
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
-
-const disablePush =
-  Boolean(process.env.VERCEL) ||
-  process.env.CMS_IMPORT_APPLY === "1" ||
-  process.env.PAYLOAD_PUSH === "false";
 
 const plugins: Plugin[] = [
   seoPlugin({
@@ -108,7 +104,7 @@ export default buildConfig({
   },
   db: vercelPostgresAdapter({
     forceUseVercelPostgres: true,
-    push: !disablePush,
+    push: payloadSchemaPushEnabled(),
     pool: {
       connectionString: process.env.DATABASE_URL || "",
     },
