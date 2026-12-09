@@ -6,6 +6,8 @@ import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 
 
+
+export const revalidate = 300;
 // Confirmation destination for the free-discovery-call funnel's lead
 // form. Noindexed for the same reason as the offer page itself: it's a
 // funnel-only step, not a page meant to rank on its own.

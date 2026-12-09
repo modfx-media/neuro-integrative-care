@@ -15,6 +15,8 @@ import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import { siteMetadata } from "@/components/cms/DocumentShell";
 
+
+export const revalidate = 300;
 export async function generateMetadata() {
   return withCMSMetadata("/", siteMetadata);
 }

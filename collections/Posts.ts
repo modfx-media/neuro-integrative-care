@@ -2,7 +2,7 @@ import type { CollectionConfig } from "payload";
 import { authenticated, authenticatedOrPublished } from "./access";
 import { layoutBlocks } from "./blocks";
 import { blogPathFromSlug, uniqueEmptyToNull } from "./hooks";
-import { revalidatePost, revalidatePostDelete } from "./revalidatePost";
+import { revalidatePost, revalidatePostDelete } from "./revalidate";
 import { previewFromPath } from "@/lib/cms/preview";
 
 export const Posts: CollectionConfig = {

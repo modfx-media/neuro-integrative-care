@@ -13,17 +13,27 @@ export default async function CMSRoute({
   children: ReactNode;
   standalone?: boolean;
 }) {
-  const [routed, draft] = await Promise.all([
-    queryRoutedContentByPath(path),
-    draftMode(),
-  ]);
+  const draft = await draftMode();
 
+  // Designed pages always keep their component. A published Payload document
+  // must not swap that markup for the generic block renderer. Generic blocks
+  // are only for routes that have no designed component (standalone CMS posts).
+  if (!standalone) {
+    return (
+      <>
+        {draft.isEnabled ? <LivePreviewListener /> : null}
+        {children}
+      </>
+    );
+  }
+
+  const routed = await queryRoutedContentByPath(path);
   if (!routed) return children;
 
   return (
     <>
       {draft.isEnabled ? <LivePreviewListener /> : null}
-      <RenderRoutedContent doc={routed.doc} standalone={standalone} />
+      <RenderRoutedContent doc={routed.doc} standalone />
     </>
   );
 }
