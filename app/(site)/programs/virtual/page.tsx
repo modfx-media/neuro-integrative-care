@@ -21,6 +21,8 @@ import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { virtualPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 export const revalidate = 300;
 
@@ -198,7 +200,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/programs/virtual", metadataFallback);
 }
 
-export default function VirtualProgramPage() {
+export default async function VirtualProgramPage() {
+  const copy = await getPageContent("/programs/virtual", virtualPage, "sheet");
   return (
     <CMSRoute path={"/programs/virtual"}>
     <>
@@ -228,7 +231,7 @@ export default function VirtualProgramPage() {
               href="/programs"
               className="transition-colors hover:text-amber-b"
             >
-              Programs
+              {copy.linkLabel || "Programs"}
             </Link>
             <span aria-hidden="true" className="mx-3 text-paper/30">
               /
@@ -241,11 +244,11 @@ export default function VirtualProgramPage() {
             offset={12}
             className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b"
           >
-            The Virtual Program
+            {copy.eyebrow}
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-              {PROGRAM_NAME_PUBLIC}.
+              {copy.heading}.
             </h1>
           </Reveal>
           <Reveal
@@ -254,8 +257,7 @@ export default function VirtualProgramPage() {
             offset={16}
             className="mt-8 max-w-3xl font-serif text-[1.35rem] leading-[1.4] text-paper/80 sm:text-[1.55rem] lg:text-[1.75rem]"
           >
-            A 30-year neurometabolic method, delivered to your home.
-            National.
+            {copy.body}
           </Reveal>
           <Reveal delay={550} className="mt-10 flex flex-wrap items-center gap-3">
             <BrainAssessmentButton />

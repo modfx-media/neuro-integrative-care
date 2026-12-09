@@ -26,6 +26,8 @@ import {
 } from "@/lib/ghl-form";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { beginPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 export const revalidate = 300;
 
@@ -106,7 +108,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/start", metadataFallback);
 }
 
-export default function StartPage() {
+export default async function StartPage() {
+  const copy = await getPageContent("/start", beginPage, "sheet");
+  const get = copy.sections.find((section) => section.key === "get");
+  const next = copy.sections.find((section) => section.key === "next");
   return (
     <CMSRoute path={"/start"}>
     <>
@@ -132,13 +137,13 @@ export default function StartPage() {
             offset={12}
             className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b"
           >
-            Start Here
+            {copy.eyebrow}
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-              Start with the investigation.{" "}
+              {copy.heading}{" "}
               <span className="italic text-amber-b">
-                Everything follows from a real answer.
+                {copy.headingEmphasis}
               </span>
             </h1>
           </Reveal>
@@ -154,17 +159,13 @@ export default function StartPage() {
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-14 lg:items-start">
             <Reveal>
               <p className="font-mono text-[13px] font-medium uppercase tracking-[0.18em] text-amber">
-                What You Get From Your Investigation
+                {get?.eyebrow}
               </p>
               <p className="mt-8 font-serif text-[2rem] leading-tight text-ink lg:text-[2.5rem]">
-                A full consultation with Dr. Santucci.
+                {get?.heading}
               </p>
               <p className="mt-6 text-lg leading-relaxed text-ink">
-                A full consultation with Dr. Santucci. He reviews your complete
-                history, takes your own account seriously as real evidence,
-                isolates the likely causes, and gives you a clinical impression
-                that finally fits. You leave understanding what&apos;s actually
-                being investigated and why.
+                {get?.body}
               </p>
             </Reveal>
             <Reveal delay={120} offset={24}>
@@ -206,14 +207,14 @@ export default function StartPage() {
             <Reveal className="lg:col-span-4">
               <div className="flex items-center gap-4">
                 <p className="font-mono text-[13px] font-medium uppercase tracking-[0.18em] text-amber">
-                  What To Expect Next
+                  {next?.eyebrow}
                 </p>
               </div>
               <p className="mt-8 font-serif text-[2rem] leading-tight text-ink lg:text-[2.5rem]">
-                From investigation to program.
+                {next?.heading}
               </p>
               <p className="mt-6 font-mono font-medium text-[12px] uppercase tracking-[0.18em] text-ink">
-                Priced after the investigation
+                {next?.paragraphs[0]}
               </p>
             </Reveal>
             <Reveal delay={120} offset={24} className="lg:col-span-8">

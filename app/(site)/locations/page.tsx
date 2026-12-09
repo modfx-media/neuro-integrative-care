@@ -3,6 +3,8 @@ import { jsonLdScript } from "@/lib/jsonLd";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { cityLocations } from "@/content/locations";
+import { placesPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 import Reveal from "@/components/Reveal";
 import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
@@ -41,7 +43,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/locations", metadataFallback);
 }
 
-export default function LocationsHubPage() {
+export default async function LocationsHubPage() {
+  const copy = await getPageContent("/locations", placesPage, "sheet");
   return (
     <CMSRoute path={"/locations"}>
     <>
@@ -67,11 +70,11 @@ export default function LocationsHubPage() {
             offset={12}
             className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b"
           >
-            Locations We Serve
+            {copy.eyebrow}
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-              One clinic in Los Gatos. Patients from all over the Bay.
+              {copy.heading}
             </h1>
           </Reveal>
           <Reveal
@@ -80,9 +83,7 @@ export default function LocationsHubPage() {
             offset={16}
             className="mt-8 max-w-3xl text-lg leading-relaxed text-paper/80 lg:text-xl"
           >
-            Our practice is based in downtown Los Gatos, but the drive is
-            rarely the deciding factor for patients who&apos;ve run out of answers
-            elsewhere. Find your city below for the specifics on getting here.
+            {copy.body}
           </Reveal>
           <Reveal delay={550} offset={16} className="mt-10 flex">
             <BrainAssessmentButton />
@@ -94,16 +95,16 @@ export default function LocationsHubPage() {
       <section className="bg-paper py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {cityLocations.map((city, i) => (
+            {copy.items.map((city, i) => (
               <Reveal
-                key={city.slug}
+                key={city.href}
                 as="li"
                 delay={140 + i * 80}
                 offset={24}
                 className="h-full"
               >
                 <Link
-                  href={`/locations/${city.slug}`}
+                  href={city.href}
                   className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-rule/60 bg-paper-2 p-7 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-ink/20 hover:bg-white hover:shadow-[0_30px_60px_-40px_rgba(11,18,32,0.4)]"
                 >
                   <div>
@@ -113,14 +114,14 @@ export default function LocationsHubPage() {
                       className="h-8 w-8 text-amber"
                     />
                     <h2 className="mt-5 font-serif text-2xl leading-tight text-ink">
-                      {city.name}
+                      {city.title}
                     </h2>
                     <p className="mt-3 text-[15px] leading-relaxed text-muted">
-                      {city.servingLine}
+                      {city.body}
                     </p>
                   </div>
                   <span className="mt-8 inline-flex items-center gap-2 font-mono font-medium text-[12px] uppercase tracking-[0.18em] text-muted transition-colors group-hover:text-ink">
-                    Visit This Page
+                    {city.label || copy.linkLabel}
                     <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
                       →
                     </span>
@@ -145,7 +146,7 @@ export default function LocationsHubPage() {
         <div className="relative mx-auto max-w-3xl px-6 text-center lg:px-10">
           <Reveal>
             <h2 className="font-serif text-3xl leading-[1.2] tracking-tight text-paper sm:text-4xl lg:text-5xl">
-              Every workup starts the same way, wherever you&apos;re driving from.
+              {copy.closing}
             </h2>
           </Reveal>
           <Reveal delay={140} className="mt-10 flex justify-center">

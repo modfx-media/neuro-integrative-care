@@ -3,6 +3,7 @@ import { authenticated, authenticatedOrPublished } from "./access";
 import { layoutBlocks } from "./blocks";
 import { normalizePathHook, uniqueEmptyToNull } from "./hooks";
 import { previewFromPath } from "@/lib/cms/preview";
+import { pageContentField, pageTemplateField } from "./contentFields";
 import { revalidatePage, revalidatePageDelete } from "./revalidate";
 
 export const Pages: CollectionConfig = {
@@ -73,6 +74,8 @@ export const Pages: CollectionConfig = {
       type: "date",
       admin: { position: "sidebar" },
     },
+    pageTemplateField,
+    pageContentField,
     {
       name: "layout",
       type: "blocks",

@@ -11,6 +11,8 @@ import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { programsPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 
 
@@ -74,8 +76,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/programs", metadataFallback);
 }
 
-export default function ProgramsPage() {
+export default async function ProgramsPage() {
+  const copy = await getPageContent("/programs", programsPage, "sheet");
   const [frontDoor, virtual] = programs.entryPrograms;
+  const front = copy.sections.find((section) => section.key === "front");
 
   return (
     <CMSRoute path={"/programs"}>
@@ -102,11 +106,11 @@ export default function ProgramsPage() {
             offset={12}
             className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b"
           >
-            Programs
+            {copy.eyebrow}
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-              Three ways in.
+              {copy.heading}
             </h1>
           </Reveal>
           <Reveal
@@ -115,8 +119,7 @@ export default function ProgramsPage() {
             offset={16}
             className="mt-8 max-w-3xl font-serif text-[1.35rem] leading-[1.4] text-paper/80 sm:text-[1.55rem] lg:text-[1.75rem]"
           >
-            Everyone starts the same way. Where it goes from there depends on
-            what your investigation surfaces.
+            {copy.body}
           </Reveal>
           <Reveal delay={550} offset={16} className="mt-10 flex">
             <BrainAssessmentButton />
@@ -131,7 +134,7 @@ export default function ProgramsPage() {
             <Reveal className="lg:col-span-3">
               <div className="flex items-center gap-4">
                 <p className="font-mono text-[13px] font-medium uppercase tracking-[0.18em] text-amber">
-                  The Front Door
+                  {front?.eyebrow || "The Front Door"}
                 </p>
                 <span
                   aria-hidden="true"
@@ -139,7 +142,7 @@ export default function ProgramsPage() {
                 />
               </div>
               <p className="mt-8 font-serif text-2xl leading-tight text-ink lg:text-3xl">
-                {frontDoor.name}
+                {front?.heading || frontDoor.name}
               </p>
             </Reveal>
 

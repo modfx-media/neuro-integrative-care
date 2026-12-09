@@ -5,11 +5,16 @@
 import Image from "next/image";
 import { patientStories } from "@/content/patientStories";
 import { conditions } from "@/content/conditions";
+import { homeDefaults, type HomeContent } from "@/content/defaults/home";
 import Reveal from "@/components/Reveal";
 
 const FEATURED_SLUGS = ["ellie", "gail", "seth", "janice"] as const;
 
-export default function ProofCards() {
+export default function ProofCards({
+  copy = homeDefaults.proof,
+}: {
+  copy?: HomeContent["proof"];
+} = {}) {
   const featured = FEATURED_SLUGS.map((slug) =>
     patientStories.find((s) => s.slug === slug),
   ).filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -20,10 +25,10 @@ export default function ProofCards() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
           <Reveal className="max-w-3xl">
             <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-              Proof
+              {copy.eyebrow}
             </p>
             <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-              When the workup is right, the results are measurable.
+              {copy.heading}
             </h2>
           </Reveal>
 
@@ -32,8 +37,8 @@ export default function ProofCards() {
               className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-rule/60"
             >
               <Image
-                src="/images/proof-patients.webp"
-                alt="Patients whose symptoms were investigated and resolved through the program"
+                src={copy.imageSrc}
+                alt={copy.imageAlt}
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover"

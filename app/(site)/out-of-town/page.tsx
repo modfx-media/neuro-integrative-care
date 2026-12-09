@@ -7,13 +7,14 @@ import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { travelPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 
 
 export const revalidate = 300;
 const PAGE_URL = `${SITE_URL}/out-of-town`;
 
-const FRAMING_LABELS = ["Continuity", "Access", "Oversight"] as const;
 
 const metadataFallback: Metadata = {
   title: "Out-of-Town Services",
@@ -66,7 +67,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/out-of-town", metadataFallback);
 }
 
-export default function OutOfTownPage() {
+export default async function OutOfTownPage() {
+  const copy = await getPageContent("/out-of-town", travelPage, "sheet");
+  const framing = copy.sections.find((section) => section.key === "framing")?.paragraphs ?? [];
   return (
     <CMSRoute path={"/out-of-town"}>
     <>
@@ -93,12 +96,12 @@ export default function OutOfTownPage() {
             className="mb-8 font-mono font-medium text-[12px] uppercase tracking-[0.18em] text-paper/70"
           >
             <Link href="/programs" className="transition-colors hover:text-amber-b">
-              Programs
+              {copy.linkLabel || "Programs"}
             </Link>
             <span aria-hidden="true" className="mx-3 text-paper/30">
               /
             </span>
-            <span className="text-paper">Out-of-Town Services</span>
+            <span className="text-paper">{copy.eyebrow}</span>
           </Reveal>
           <Reveal
             as="p"
@@ -106,12 +109,11 @@ export default function OutOfTownPage() {
             offset={12}
             className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b"
           >
-            Out-of-Town Services
+            {copy.eyebrow}
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-              Fly in for Detailed Assessment and Regenerative Services.
-              Continue the support from home.
+              {copy.heading}
             </h1>
           </Reveal>
           <Reveal
@@ -120,7 +122,7 @@ export default function OutOfTownPage() {
             offset={16}
             className="mt-8 max-w-3xl font-serif text-[1.35rem] leading-[1.4] text-paper/80 sm:text-[1.55rem] lg:text-[1.75rem]"
           >
-            {programs.outOfTownServices.description}
+            {copy.body}
           </Reveal>
           <Reveal delay={550} offset={16} className="mt-10 flex">
             <BrainAssessmentButton />
@@ -133,7 +135,7 @@ export default function OutOfTownPage() {
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <Reveal className="max-w-3xl">
             <ul className="flex flex-wrap gap-x-6 gap-y-3">
-              {FRAMING_LABELS.map((label) => (
+              {framing.map((label) => (
                 <li
                   key={label}
                   className="flex items-center gap-3 font-mono font-medium text-[12px] uppercase tracking-[0.18em] text-ink"
@@ -146,9 +148,9 @@ export default function OutOfTownPage() {
           </Reveal>
 
           <ul className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {programs.outOfTownServices.items.map((item, i) => (
+            {copy.items.map((item, i) => (
               <Reveal
-                key={item.name}
+                key={item.title}
                 as="li"
                 delay={140 + i * 90}
                 offset={24}
@@ -159,10 +161,10 @@ export default function OutOfTownPage() {
                     {String(i + 1).padStart(2, "0")}
                   </p>
                   <h2 className="mt-5 font-serif text-[1.4rem] leading-tight text-ink">
-                    {item.name}
+                    {item.title}
                   </h2>
                   <p className="mt-4 text-[15px] leading-relaxed text-muted">
-                    {item.description}
+                    {item.body}
                   </p>
                 </article>
               </Reveal>
@@ -184,7 +186,7 @@ export default function OutOfTownPage() {
         <div className="relative mx-auto max-w-3xl px-6 text-center lg:px-10">
           <Reveal>
             <h2 className="font-serif text-3xl leading-[1.2] tracking-tight text-paper sm:text-4xl lg:text-5xl">
-              Every workup starts with you, wherever you live.
+              {copy.closing}
             </h2>
           </Reveal>
           <Reveal delay={140} className="mt-10 flex justify-center">

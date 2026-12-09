@@ -10,6 +10,8 @@ import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { getPageContent } from "@/lib/cms/page-content";
+import { toServiceSlot } from "@/lib/cms/slots";
 import { localMetaDescription } from "@/lib/seo";
 
 
@@ -72,13 +74,18 @@ export default async function CityServicePage({ params }: PageProps) {
 
   const cityIndex = cityLocations.findIndex((c) => c.slug === city.slug);
   const copy = buildCityServiceCopy(tool, city, cityIndex);
+  const slot = await getPageContent(
+    `/tools/${tool.slug}/${city.slug}`,
+    toServiceSlot(copy, tool),
+    "service",
+  );
   const pageUrl = `${SITE_URL}/tools/${tool.slug}/${city.slug}`;
 
   const schema = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
-    name: `${copy.h1} | NeuroIntegrative Care of Los Gatos`,
-    description: copy.metaDescription,
+    name: `${slot.h1} | NeuroIntegrative Care of Los Gatos`,
+    description: slot.metaDescription,
     url: pageUrl,
     inLanguage: "en-US",
     isPartOf: {
@@ -92,7 +99,7 @@ export default async function CityServicePage({ params }: PageProps) {
     mainEntity: {
       "@type": "MedicalProcedure",
       name: tool.name,
-      description: tool.description,
+      description: slot.description,
       procedureType: { "@type": "MedicalProcedureType", name: "TherapeuticProcedure" },
     },
   };
@@ -138,7 +145,7 @@ export default async function CityServicePage({ params }: PageProps) {
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-              {copy.h1}
+              {slot.h1}
             </h1>
           </Reveal>
           <Reveal
@@ -147,7 +154,7 @@ export default async function CityServicePage({ params }: PageProps) {
             offset={16}
             className="mt-8 max-w-3xl text-lg leading-relaxed text-paper/80 lg:text-xl"
           >
-            {copy.localIntro}
+            {slot.localIntro}
           </Reveal>
           <Reveal delay={550} offset={16} className="mt-10 flex">
             <BrainAssessmentButton />
@@ -159,7 +166,7 @@ export default async function CityServicePage({ params }: PageProps) {
       <section className="bg-paper-2 py-24 lg:py-32">
         <div className="mx-auto max-w-3xl px-6 lg:px-10">
           <Reveal as="p" delay={100} offset={20} className="text-lg leading-relaxed text-ink">
-            {tool.description}
+            {slot.description}
           </Reveal>
         </div>
       </section>
