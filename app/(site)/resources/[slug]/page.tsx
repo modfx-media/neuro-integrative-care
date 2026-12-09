@@ -8,6 +8,8 @@ import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { getPageContent } from "@/lib/cms/page-content";
+import { applyResource, toResourceSlot } from "@/lib/cms/slots";
 
 
 
@@ -41,8 +43,12 @@ export async function generateMetadata({
 
 export default async function ResourceGuidePage({ params }: PageProps) {
   const { slug } = await params;
-  const guide = findResourceGuide(slug);
-  if (!guide) notFound();
+  const foundGuide = findResourceGuide(slug);
+  if (!foundGuide) notFound();
+  const guide = applyResource(
+    foundGuide,
+    await getPageContent(`/resources/${foundGuide.slug}`, toResourceSlot(foundGuide), "resource"),
+  );
 
   const pageUrl = `${SITE_URL}/resources/${guide.slug}`;
 

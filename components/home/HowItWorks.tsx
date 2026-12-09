@@ -4,26 +4,13 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Reveal from "@/components/Reveal";
+import { homeDefaults, type HomeContent } from "@/content/defaults/home";
 
-const STEPS = [
-  {
-    number: "01",
-    title: "IDENTIFY",
-    body: "We go beyond standard bloodwork. Advanced lab panels and a computerized neurological exam (balance, eye movement, reaction time, brain mapping) establish an objective picture of where your system actually broke down.",
-  },
-  {
-    number: "02",
-    title: "REBUILD",
-    body: "We retrain and repair with drug-free technology: neurofeedback to retune brain activity, violet laser to restore cellular energy, regenerative solutions for tissue, and hands-on functional neurology rehab.",
-  },
-  {
-    number: "03",
-    title: "SUSTAIN",
-    body: "We re-measure the same markers to confirm your nervous system is actually changing, not just that symptoms went quiet, then protect the gains with a personalized longevity and lifestyle plan.",
-  },
-] as const;
-
-export default function HowItWorks() {
+export default function HowItWorks({
+  copy = homeDefaults.steps,
+}: {
+  copy?: HomeContent["steps"];
+} = {}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -37,10 +24,10 @@ export default function HowItWorks() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal className="max-w-3xl">
           <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-            The Investigation
+            {copy.eyebrow}
           </p>
           <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-            A different kind of workup, built to find the driver, not label the symptom.
+            {copy.heading}
           </h2>
         </Reveal>
 
@@ -57,7 +44,7 @@ export default function HowItWorks() {
             />
 
             <ol className="space-y-16 lg:space-y-24">
-              {STEPS.map((step, i) => (
+              {copy.items.map((step, i) => (
                 <Reveal
                   key={step.number}
                   as="li"
@@ -99,8 +86,8 @@ export default function HowItWorks() {
                   className="relative aspect-[864/1821] w-full overflow-hidden rounded-3xl border border-rule/60 shadow-[0_40px_80px_-40px_rgba(11,18,32,0.35)]"
                 >
                   <Image
-                    src="/images/investigation-steps.webp"
-                    alt="A patient's investigation, rebuild, and sustain journey: QEEG brain mapping, neurofeedback and laser therapy, and a personalized lifestyle plan"
+                    src={copy.imageSrc}
+                    alt={copy.imageAlt}
                     fill
                     sizes="(min-width: 1024px) 32vw, 90vw"
                     className="object-cover"
@@ -108,7 +95,7 @@ export default function HowItWorks() {
                 </motion.div>
 
                 {/* Rendered outside the overflow-hidden image so they can hang half off its right edge. */}
-                {STEPS.map((step, i) => (
+                {copy.items.map((step, i) => (
                   <div
                     key={step.number}
                     aria-hidden="true"

@@ -11,6 +11,8 @@ import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { getPageContent } from "@/lib/cms/page-content";
+import { toCitySlot } from "@/lib/cms/slots";
 import { localMetaDescription } from "@/lib/seo";
 
 
@@ -82,12 +84,17 @@ export default async function CityConditionPage({ params }: PageProps) {
   const cityIndex = cityLocations.findIndex((c) => c.slug === city.slug);
   const copy = buildCityConditionCopy(article, city, cityIndex);
   const pageUrl = `${SITE_URL}/conditions/${article.parentSlug}/${article.slug}/${city.slug}`;
+  const slot = await getPageContent(
+    `/conditions/${article.parentSlug}/${article.slug}/${city.slug}`,
+    toCitySlot(copy, article),
+    "city",
+  );
 
   const schema = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
-    name: `${copy.h1} | NeuroIntegrative Care of Los Gatos`,
-    description: copy.metaDescription,
+    name: `${slot.h1} | NeuroIntegrative Care of Los Gatos`,
+    description: slot.metaDescription,
     url: pageUrl,
     inLanguage: "en-US",
     isPartOf: {
@@ -95,7 +102,7 @@ export default async function CityConditionPage({ params }: PageProps) {
       name: "NeuroIntegrative Care of Los Gatos",
       url: `${SITE_URL}/`,
     },
-    about: { "@type": "MedicalCondition", name: article.name },
+    about: { "@type": "MedicalCondition", name: slot.name },
     specialty: { "@type": "MedicalSpecialty", name: "Neurology" },
     audience: { "@type": "MedicalAudience", audienceType: "Patient" },
     areaServed: { "@type": "City", name: city.name },
@@ -134,7 +141,7 @@ export default async function CityConditionPage({ params }: PageProps) {
               href={`/conditions/${parent.slug}/${article.slug}`}
               className="transition-colors hover:text-amber-b"
             >
-              {article.name}
+              {slot.name}
             </Link>
             <span aria-hidden="true" className="mx-3 text-paper/30">/</span>
             <span className="text-paper">{city.name}</span>
@@ -145,11 +152,11 @@ export default async function CityConditionPage({ params }: PageProps) {
             offset={12}
             className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b"
           >
-            {article.heroKicker} · {city.name}, CA
+            {slot.kicker} · {city.name}, CA
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-              {copy.h1}
+              {slot.h1}
             </h1>
           </Reveal>
           <Reveal
@@ -158,7 +165,7 @@ export default async function CityConditionPage({ params }: PageProps) {
             offset={16}
             className="mt-8 max-w-3xl text-lg leading-relaxed text-paper/80 lg:text-xl"
           >
-            {copy.localIntro}
+            {slot.localIntro}
           </Reveal>
           <Reveal delay={550} offset={16} className="mt-10 flex">
             <BrainAssessmentButton />
@@ -172,11 +179,11 @@ export default async function CityConditionPage({ params }: PageProps) {
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-4">
               <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-                {article.whatsGoingOn.heading}
+                {slot.going.heading}
               </p>
             </Reveal>
             <div className="space-y-6 lg:col-span-8">
-              {article.whatsGoingOn.paragraphs.slice(0, 1).map((paragraph, i) => (
+              {slot.going.paragraphs.slice(0, 1).map((paragraph, i) => (
                 <Reveal
                   key={i}
                   as="p"
@@ -198,11 +205,11 @@ export default async function CityConditionPage({ params }: PageProps) {
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-4">
               <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b">
-                {article.howWeTreat.heading}
+                {slot.treat.heading}
               </p>
             </Reveal>
             <div className="space-y-6 lg:col-span-8">
-              {article.howWeTreat.paragraphs.map((paragraph, i) => (
+              {slot.treat.paragraphs.map((paragraph, i) => (
                 <Reveal
                   key={i}
                   as="p"
@@ -226,7 +233,7 @@ export default async function CityConditionPage({ params }: PageProps) {
               href={`/conditions/${parent.slug}/${article.slug}`}
               className="font-mono font-semibold text-[13px] uppercase tracking-[0.18em] text-amber-b underline decoration-amber/40 underline-offset-4 transition-colors hover:text-amber"
             >
-              Read the complete {article.name} guide →
+              Read the complete {slot.name} guide →
             </Link>
           </Reveal>
         </div>
@@ -245,7 +252,7 @@ export default async function CityConditionPage({ params }: PageProps) {
         <div className="relative mx-auto max-w-3xl px-6 text-center lg:px-10">
           <Reveal>
             <h2 className="font-serif text-3xl leading-[1.2] tracking-tight text-paper sm:text-4xl lg:text-5xl">
-              {article.ctaHeading}
+              {slot.ctaHeading}
             </h2>
           </Reveal>
           <Reveal delay={140} className="mt-10 flex justify-center">

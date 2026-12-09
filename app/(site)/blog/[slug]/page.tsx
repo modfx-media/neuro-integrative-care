@@ -9,6 +9,8 @@ import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { getPostContent } from "@/lib/cms/page-content";
+import { applyPost, toPostSlot } from "@/lib/cms/slots";
 
 
 
@@ -50,8 +52,8 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = findBlogPost(slug);
-  if (!post) {
+  const foundPost = findBlogPost(slug);
+  if (!foundPost) {
     // CMS-only post (created in Payload, not in content/blog): render it from
     // the CMS, or 404 when no published doc exists at this path.
     return (
@@ -60,6 +62,11 @@ export default async function BlogPostPage({ params }: PageProps) {
       </CMSRoute>
     );
   }
+
+  const post = applyPost(
+    foundPost,
+    await getPostContent(`/blog/${foundPost.slug}`, toPostSlot(foundPost)),
+  );
 
   const pageUrl = `${SITE_URL}/blog/${post.slug}`;
   const otherPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);

@@ -12,6 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { conditions } from "@/content/conditions";
+import { homeDefaults, type HomeContent } from "@/content/defaults/home";
 import Reveal from "@/components/Reveal";
 import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 
@@ -50,11 +51,13 @@ interface SixDoorsGridProps {
   headingLevel?: "h1" | "h2";
   /** Condition slugs to hide from this grid — e.g. Erchonia is a service, not a vertical, so it's excluded from the homepage cover grid while still keeping its own condition page. */
   excludeSlugs?: string[];
+  doors?: HomeContent["doors"];
 }
 
 export default function SixDoorsGrid({
   headingLevel = "h2",
   excludeSlugs = [],
+  doors = homeDefaults.doors,
 }: SixDoorsGridProps = {}) {
   const Heading = headingLevel;
   const visibleConditions = conditions.filter(
@@ -75,12 +78,10 @@ export default function SixDoorsGrid({
             {doorCountWord} Doors In
           </p>
           <Heading className="mt-3 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-            Where does your story start?
+            {doors.heading}
           </Heading>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-            Most of our patients arrive with a physical problem, and discover
-            the real driver was somewhere no one had looked. Start where your
-            symptoms point. The investigation goes deeper from there.
+            {doors.body}
           </p>
           {headingLevel === "h1" && (
             <div className="mt-8 flex">

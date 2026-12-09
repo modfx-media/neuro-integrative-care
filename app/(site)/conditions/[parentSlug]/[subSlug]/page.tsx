@@ -22,6 +22,8 @@ import ConditionArticleJsonLd from "@/components/conditions/ConditionArticleJson
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { getPageContent } from "@/lib/cms/page-content";
+import { applyArticle, applySector, toArticleSlot, toSectorSlot } from "@/lib/cms/slots";
 
 export const revalidate = 300;
 
@@ -157,8 +159,16 @@ function objectiveMeasuresFor(subSlug: string): ObjectiveMeasure[] | undefined {
 export default async function SubConditionPage({ params }: PageProps) {
   const { parentSlug, subSlug } = await params;
 
-  const article = findConditionArticle(parentSlug, subSlug);
-  if (article) {
+  const foundArticle = findConditionArticle(parentSlug, subSlug);
+  if (foundArticle) {
+    const article = applyArticle(
+      foundArticle,
+      await getPageContent(
+        `/conditions/${parentSlug}/${subSlug}`,
+        toArticleSlot(foundArticle),
+        "article",
+      ),
+    );
     const parentCondition = conditions.find((c) => c.slug === article.parentSlug);
     const tool = tools.find((t) => t.slug === article.toolSlug);
     if (!parentCondition || !tool) notFound();
@@ -188,9 +198,20 @@ export default async function SubConditionPage({ params }: PageProps) {
   }
 
   const found = findSub(parentSlug, subSlug);
-  const content = sectorPageContent[subSlug];
-  if (!found || !content) notFound();
-  const { parent, sub } = found;
+  const baseContent = sectorPageContent[subSlug];
+  if (!found || !baseContent) notFound();
+  const applied = applySector(
+    found.sub,
+    baseContent,
+    await getPageContent(
+      `/conditions/${parentSlug}/${subSlug}`,
+      toSectorSlot(found.sub, baseContent),
+      "sector",
+    ),
+  );
+  const parent = found.parent;
+  const sub = applied.condition;
+  const content = applied.sector;
 
   const patientStory = sub.patientStorySlug
     ? patientStories.find((s) => s.slug === sub.patientStorySlug)

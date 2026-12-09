@@ -11,6 +11,8 @@ import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { getPageContent } from "@/lib/cms/page-content";
+import { applyLocation, toLocationSlot } from "@/lib/cms/slots";
 
 
 
@@ -47,8 +49,12 @@ export async function generateMetadata({
 
 export default async function CityLocationPage({ params }: PageProps) {
   const { city: citySlug } = await params;
-  const city = findCityLocation(citySlug);
-  if (!city) notFound();
+  const foundCity = findCityLocation(citySlug);
+  if (!foundCity) notFound();
+  const city = applyLocation(
+    foundCity,
+    await getPageContent(`/locations/${foundCity.slug}`, toLocationSlot(foundCity), "location"),
+  );
 
   const pageUrl = `${SITE_URL}/locations/${city.slug}`;
   const schema = {
