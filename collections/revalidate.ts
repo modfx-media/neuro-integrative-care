@@ -1,4 +1,5 @@
-import { revalidatePath, revalidateTag } from "next/cache";
+import { createRequire } from "node:module";
+import path from "node:path";
 import type {
   CollectionAfterChangeHook,
   CollectionAfterDeleteHook,
@@ -12,6 +13,30 @@ import {
   type RevalidatePathDoc,
 } from "@/lib/cms/revalidate-paths";
 
+type NextCache = {
+  revalidatePath: (originalPath: string, type?: "layout" | "page") => void;
+  revalidateTag: (tag: string, profile: string) => void;
+};
+
+let nextCache: NextCache | null | undefined;
+
+/**
+ * Loaded with createRequire so `cms:import` (plain Node) and the Next server
+ * can both resolve `next/cache`. A static ESM import of that specifier fails
+ * under the CMS script bundle.
+ */
+function readNextCache(): NextCache | null {
+  if (nextCache !== undefined) return nextCache;
+  try {
+    const require = createRequire(path.join(process.cwd(), "package.json"));
+    nextCache = require("next/cache") as NextCache;
+  } catch (error) {
+    console.error("[cms] next/cache unavailable", error);
+    nextCache = null;
+  }
+  return nextCache;
+}
+
 const POST_LISTING_PATHS = ["/blog", "/sitemap", "/sitemap.xml"] as const;
 
 /** True when this process is a Next.js server that can revalidate. CLI scripts are not. */
@@ -19,18 +44,20 @@ export function hasNextRevalidateContext(): boolean {
   return process.env.NEXT_RUNTIME === "nodejs" || process.env.NEXT_RUNTIME === "edge";
 }
 
-export function safeRevalidate(run: () => void): void {
+export function safeRevalidate(run: (cache: NextCache) => void): void {
   if (!hasNextRevalidateContext()) return;
+  const cache = readNextCache();
+  if (!cache) return;
   try {
-    run();
+    run(cache);
   } catch (error) {
     console.error("[cms] revalidation skipped", error);
   }
 }
 
-function revalidateCmsTag(): void {
+function revalidateCmsTag(cache: NextCache): void {
   // Next 16 requires a cacheLife profile. "max" marks the tag stale immediately.
-  revalidateTag("cms", "max");
+  cache.revalidateTag("cms", "max");
 }
 
 function skip(req: PayloadRequest) {
@@ -38,21 +65,21 @@ function skip(req: PayloadRequest) {
 }
 
 function revalidatePagePaths(paths: string[]) {
-  safeRevalidate(() => {
-    for (const path of paths) {
-      revalidatePath(path);
-      if (path === "/") revalidatePath("/");
+  safeRevalidate((cache) => {
+    for (const route of paths) {
+      cache.revalidatePath(route);
+      if (route === "/") cache.revalidatePath("/");
     }
-    revalidateCmsTag();
+    revalidateCmsTag(cache);
   });
 }
 
 function revalidatePostPaths(paths: string[]) {
-  safeRevalidate(() => {
-    for (const path of paths) revalidatePath(path);
-    for (const path of POST_LISTING_PATHS) revalidatePath(path);
-    revalidatePath("/blog/[slug]", "page");
-    revalidateCmsTag();
+  safeRevalidate((cache) => {
+    for (const route of paths) cache.revalidatePath(route);
+    for (const route of POST_LISTING_PATHS) cache.revalidatePath(route);
+    cache.revalidatePath("/blog/[slug]", "page");
+    revalidateCmsTag(cache);
   });
 }
 
@@ -107,10 +134,10 @@ export const revalidatePostDelete: CollectionAfterDeleteHook = async ({
  */
 export const revalidateGlobal: GlobalAfterChangeHook = ({ doc, req }) => {
   if (skip(req)) return doc;
-  safeRevalidate(() => {
-    revalidatePath("/", "layout");
-    revalidatePath("/");
-    revalidateCmsTag();
+  safeRevalidate((cache) => {
+    cache.revalidatePath("/", "layout");
+    cache.revalidatePath("/");
+    revalidateCmsTag(cache);
   });
   return doc;
 };
