@@ -13,6 +13,8 @@ import { withCMSMetadata } from "@/lib/cms/metadata";
 import { localMetaDescription } from "@/lib/seo";
 
 
+
+export const revalidate = 300;
 interface CityServiceParams {
   toolSlug: string;
   city: string;

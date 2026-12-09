@@ -14,6 +14,8 @@ import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 
 
+
+export const revalidate = 300;
 const conditionsBySlug = new Map(conditions.map((c) => [c.slug, c]));
 
 export function generateStaticParams() {

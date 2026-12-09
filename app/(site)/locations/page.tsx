@@ -10,6 +10,8 @@ import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 
 
+
+export const revalidate = 300;
 const metadataFallback: Metadata = {
   title: "Locations We Serve",
   description:
