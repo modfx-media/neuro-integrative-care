@@ -7,11 +7,11 @@ import { type MigrateDownArgs, type MigrateUpArgs, sql } from "@payloadcms/db-ve
 export async function up({ db }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
 DO $$ BEGIN
-  CREATE TYPE "enum_pages_template" AS ENUM('home', 'article', 'sector', 'city', 'location', 'tool', 'service', 'resource');
+  CREATE TYPE "enum_pages_template" AS ENUM('home', 'article', 'sector', 'city', 'location', 'tool', 'service', 'resource', 'about', 'hub', 'how', 'tech', 'programs', 'virtual', 'travel', 'places', 'stories', 'begin', 'journal', 'guides', 'assess', 'assessDone', 'assessError', 'offer', 'offerVideo', 'offerThanks');
 EXCEPTION WHEN duplicate_object THEN NULL;
 END $$;
 DO $$ BEGIN
-  CREATE TYPE "enum__pages_v_version_template" AS ENUM('home', 'article', 'sector', 'city', 'location', 'tool', 'service', 'resource');
+  CREATE TYPE "enum__pages_v_version_template" AS ENUM('home', 'article', 'sector', 'city', 'location', 'tool', 'service', 'resource', 'about', 'hub', 'how', 'tech', 'programs', 'virtual', 'travel', 'places', 'stories', 'begin', 'journal', 'guides', 'assess', 'assessDone', 'assessError', 'offer', 'offerVideo', 'offerThanks');
 EXCEPTION WHEN duplicate_object THEN NULL;
 END $$;
 ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "template" "enum_pages_template";
@@ -846,9 +846,272 @@ DO $$ BEGIN
 EXCEPTION WHEN duplicate_object THEN NULL;
 END $$;
   `);
+  await db.execute(sql`
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_eyebrow" varchar;
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_heading" varchar;
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_heading_emphasis" varchar;
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_subheading" varchar;
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_body" varchar;
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_closing" varchar;
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_image_src" varchar;
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_image_alt" varchar;
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_primary_label" varchar;
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_primary_href" varchar;
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_secondary_label" varchar;
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_secondary_href" varchar;
+ALTER TABLE "pages" ADD COLUMN IF NOT EXISTS "content_sheet_link_label" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_eyebrow" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_heading" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_heading_emphasis" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_subheading" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_body" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_closing" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_image_src" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_image_alt" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_primary_label" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_primary_href" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_secondary_label" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_secondary_href" varchar;
+ALTER TABLE "_pages_v" ADD COLUMN IF NOT EXISTS "version_content_sheet_link_label" varchar;
+CREATE TABLE IF NOT EXISTS "_pages_v_version_content_sheet_faqs" (
+  "_order" integer NOT NULL,
+  "_parent_id" integer NOT NULL,
+  "id" serial PRIMARY KEY,
+  "question" varchar,
+  "answer" varchar,
+  "_uuid" varchar
+);
+CREATE INDEX IF NOT EXISTS "_pages_v_version_content_sheet_faqs_order_idx" ON "_pages_v_version_content_sheet_faqs" USING btree ("_order");
+CREATE INDEX IF NOT EXISTS "_pages_v_version_content_sheet_faqs_parent_id_idx" ON "_pages_v_version_content_sheet_faqs" USING btree ("_parent_id");
+DO $$ BEGIN
+  ALTER TABLE "_pages_v_version_content_sheet_faqs" ADD CONSTRAINT "_pages_v_version_content_sheet_faqs_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_pages_v"("id") ON DELETE cascade ON UPDATE no action;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+CREATE TABLE IF NOT EXISTS "_pages_v_version_content_sheet_items" (
+  "_order" integer NOT NULL,
+  "_parent_id" integer NOT NULL,
+  "id" serial PRIMARY KEY,
+  "title" varchar,
+  "body" varchar,
+  "href" varchar,
+  "label" varchar,
+  "src" varchar,
+  "alt" varchar,
+  "kicker" varchar,
+  "_uuid" varchar
+);
+CREATE INDEX IF NOT EXISTS "_pages_v_version_content_sheet_items_order_idx" ON "_pages_v_version_content_sheet_items" USING btree ("_order");
+CREATE INDEX IF NOT EXISTS "_pages_v_version_content_sheet_items_parent_id_idx" ON "_pages_v_version_content_sheet_items" USING btree ("_parent_id");
+DO $$ BEGIN
+  ALTER TABLE "_pages_v_version_content_sheet_items" ADD CONSTRAINT "_pages_v_version_content_sheet_items_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_pages_v"("id") ON DELETE cascade ON UPDATE no action;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+CREATE TABLE IF NOT EXISTS "_pages_v_version_content_sheet_sections" (
+  "_order" integer NOT NULL,
+  "_parent_id" integer NOT NULL,
+  "id" serial PRIMARY KEY,
+  "key" varchar,
+  "eyebrow" varchar,
+  "heading" varchar,
+  "body" varchar,
+  "image_src" varchar,
+  "image_alt" varchar,
+  "cta_label" varchar,
+  "cta_href" varchar,
+  "closing" varchar,
+  "_uuid" varchar
+);
+CREATE INDEX IF NOT EXISTS "_pages_v_version_content_sheet_sections_order_idx" ON "_pages_v_version_content_sheet_sections" USING btree ("_order");
+CREATE INDEX IF NOT EXISTS "_pages_v_version_content_sheet_sections_parent_id_idx" ON "_pages_v_version_content_sheet_sections" USING btree ("_parent_id");
+DO $$ BEGIN
+  ALTER TABLE "_pages_v_version_content_sheet_sections" ADD CONSTRAINT "_pages_v_version_content_sheet_sections_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_pages_v"("id") ON DELETE cascade ON UPDATE no action;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+CREATE TABLE IF NOT EXISTS "_pages_v_version_content_sheet_sections_items" (
+  "_order" integer NOT NULL,
+  "_parent_id" integer NOT NULL,
+  "id" serial PRIMARY KEY,
+  "title" varchar,
+  "body" varchar,
+  "href" varchar,
+  "label" varchar,
+  "src" varchar,
+  "alt" varchar,
+  "kicker" varchar,
+  "_uuid" varchar
+);
+CREATE INDEX IF NOT EXISTS "_pages_v_version_content_sheet_sections_items_order_idx" ON "_pages_v_version_content_sheet_sections_items" USING btree ("_order");
+CREATE INDEX IF NOT EXISTS "_pages_v_version_content_sheet_sections_items_parent_id_idx" ON "_pages_v_version_content_sheet_sections_items" USING btree ("_parent_id");
+DO $$ BEGIN
+  ALTER TABLE "_pages_v_version_content_sheet_sections_items" ADD CONSTRAINT "_pages_v_version_content_sheet_sections_items_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_pages_v_version_content_sheet_sections"("id") ON DELETE cascade ON UPDATE no action;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+CREATE TABLE IF NOT EXISTS "_pages_v_version_content_sheet_sections_paragraphs" (
+  "_order" integer NOT NULL,
+  "_parent_id" integer NOT NULL,
+  "id" serial PRIMARY KEY,
+  "value" varchar,
+  "_uuid" varchar
+);
+CREATE INDEX IF NOT EXISTS "_pages_v_version_content_sheet_sections_paragraphs_order_idx" ON "_pages_v_version_content_sheet_sections_paragraphs" USING btree ("_order");
+CREATE INDEX IF NOT EXISTS "_pages_v_version_content_sheet_sections_paragraphs_parent_id_id" ON "_pages_v_version_content_sheet_sections_paragraphs" USING btree ("_parent_id");
+DO $$ BEGIN
+  ALTER TABLE "_pages_v_version_content_sheet_sections_paragraphs" ADD CONSTRAINT "_pages_v_version_content_sheet_sections_paragraphs_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_pages_v_version_content_sheet_sections"("id") ON DELETE cascade ON UPDATE no action;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+CREATE TABLE IF NOT EXISTS "pages_content_sheet_faqs" (
+  "_order" integer NOT NULL,
+  "_parent_id" integer NOT NULL,
+  "id" varchar PRIMARY KEY,
+  "question" varchar,
+  "answer" varchar
+);
+CREATE INDEX IF NOT EXISTS "pages_content_sheet_faqs_order_idx" ON "pages_content_sheet_faqs" USING btree ("_order");
+CREATE INDEX IF NOT EXISTS "pages_content_sheet_faqs_parent_id_idx" ON "pages_content_sheet_faqs" USING btree ("_parent_id");
+DO $$ BEGIN
+  ALTER TABLE "pages_content_sheet_faqs" ADD CONSTRAINT "pages_content_sheet_faqs_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."pages"("id") ON DELETE cascade ON UPDATE no action;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+CREATE TABLE IF NOT EXISTS "pages_content_sheet_items" (
+  "_order" integer NOT NULL,
+  "_parent_id" integer NOT NULL,
+  "id" varchar PRIMARY KEY,
+  "title" varchar,
+  "body" varchar,
+  "href" varchar,
+  "label" varchar,
+  "src" varchar,
+  "alt" varchar,
+  "kicker" varchar
+);
+CREATE INDEX IF NOT EXISTS "pages_content_sheet_items_order_idx" ON "pages_content_sheet_items" USING btree ("_order");
+CREATE INDEX IF NOT EXISTS "pages_content_sheet_items_parent_id_idx" ON "pages_content_sheet_items" USING btree ("_parent_id");
+DO $$ BEGIN
+  ALTER TABLE "pages_content_sheet_items" ADD CONSTRAINT "pages_content_sheet_items_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."pages"("id") ON DELETE cascade ON UPDATE no action;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+CREATE TABLE IF NOT EXISTS "pages_content_sheet_sections" (
+  "_order" integer NOT NULL,
+  "_parent_id" integer NOT NULL,
+  "id" varchar PRIMARY KEY,
+  "key" varchar,
+  "eyebrow" varchar,
+  "heading" varchar,
+  "body" varchar,
+  "image_src" varchar,
+  "image_alt" varchar,
+  "cta_label" varchar,
+  "cta_href" varchar,
+  "closing" varchar
+);
+CREATE INDEX IF NOT EXISTS "pages_content_sheet_sections_order_idx" ON "pages_content_sheet_sections" USING btree ("_order");
+CREATE INDEX IF NOT EXISTS "pages_content_sheet_sections_parent_id_idx" ON "pages_content_sheet_sections" USING btree ("_parent_id");
+DO $$ BEGIN
+  ALTER TABLE "pages_content_sheet_sections" ADD CONSTRAINT "pages_content_sheet_sections_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."pages"("id") ON DELETE cascade ON UPDATE no action;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+CREATE TABLE IF NOT EXISTS "pages_content_sheet_sections_items" (
+  "_order" integer NOT NULL,
+  "_parent_id" varchar NOT NULL,
+  "id" varchar PRIMARY KEY,
+  "title" varchar,
+  "body" varchar,
+  "href" varchar,
+  "label" varchar,
+  "src" varchar,
+  "alt" varchar,
+  "kicker" varchar
+);
+CREATE INDEX IF NOT EXISTS "pages_content_sheet_sections_items_order_idx" ON "pages_content_sheet_sections_items" USING btree ("_order");
+CREATE INDEX IF NOT EXISTS "pages_content_sheet_sections_items_parent_id_idx" ON "pages_content_sheet_sections_items" USING btree ("_parent_id");
+DO $$ BEGIN
+  ALTER TABLE "pages_content_sheet_sections_items" ADD CONSTRAINT "pages_content_sheet_sections_items_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."pages_content_sheet_sections"("id") ON DELETE cascade ON UPDATE no action;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+CREATE TABLE IF NOT EXISTS "pages_content_sheet_sections_paragraphs" (
+  "_order" integer NOT NULL,
+  "_parent_id" varchar NOT NULL,
+  "id" varchar PRIMARY KEY,
+  "value" varchar
+);
+CREATE INDEX IF NOT EXISTS "pages_content_sheet_sections_paragraphs_order_idx" ON "pages_content_sheet_sections_paragraphs" USING btree ("_order");
+CREATE INDEX IF NOT EXISTS "pages_content_sheet_sections_paragraphs_parent_id_idx" ON "pages_content_sheet_sections_paragraphs" USING btree ("_parent_id");
+DO $$ BEGIN
+  ALTER TABLE "pages_content_sheet_sections_paragraphs" ADD CONSTRAINT "pages_content_sheet_sections_paragraphs_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."pages_content_sheet_sections"("id") ON DELETE cascade ON UPDATE no action;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+  `);
 }
 
 export async function down({ db }: MigrateDownArgs): Promise<void> {
+  await db.execute(sql`
+DROP INDEX IF EXISTS "_pages_v_version_content_sheet_faqs_order_idx";
+DROP INDEX IF EXISTS "_pages_v_version_content_sheet_faqs_parent_id_idx";
+ALTER TABLE "_pages_v_version_content_sheet_faqs" DROP CONSTRAINT IF EXISTS "_pages_v_version_content_sheet_faqs_parent_id_fk";
+DROP TABLE IF EXISTS "_pages_v_version_content_sheet_faqs";
+DROP INDEX IF EXISTS "_pages_v_version_content_sheet_items_order_idx";
+DROP INDEX IF EXISTS "_pages_v_version_content_sheet_items_parent_id_idx";
+ALTER TABLE "_pages_v_version_content_sheet_items" DROP CONSTRAINT IF EXISTS "_pages_v_version_content_sheet_items_parent_id_fk";
+DROP TABLE IF EXISTS "_pages_v_version_content_sheet_items";
+DROP INDEX IF EXISTS "_pages_v_version_content_sheet_sections_order_idx";
+DROP INDEX IF EXISTS "_pages_v_version_content_sheet_sections_parent_id_idx";
+ALTER TABLE "_pages_v_version_content_sheet_sections" DROP CONSTRAINT IF EXISTS "_pages_v_version_content_sheet_sections_parent_id_fk";
+DROP TABLE IF EXISTS "_pages_v_version_content_sheet_sections";
+DROP INDEX IF EXISTS "_pages_v_version_content_sheet_sections_items_order_idx";
+DROP INDEX IF EXISTS "_pages_v_version_content_sheet_sections_items_parent_id_idx";
+ALTER TABLE "_pages_v_version_content_sheet_sections_items" DROP CONSTRAINT IF EXISTS "_pages_v_version_content_sheet_sections_items_parent_id_fk";
+DROP TABLE IF EXISTS "_pages_v_version_content_sheet_sections_items";
+DROP INDEX IF EXISTS "_pages_v_version_content_sheet_sections_paragraphs_order_idx";
+DROP INDEX IF EXISTS "_pages_v_version_content_sheet_sections_paragraphs_parent_id_id";
+ALTER TABLE "_pages_v_version_content_sheet_sections_paragraphs" DROP CONSTRAINT IF EXISTS "_pages_v_version_content_sheet_sections_paragraphs_parent_id_fk";
+DROP TABLE IF EXISTS "_pages_v_version_content_sheet_sections_paragraphs";
+DROP INDEX IF EXISTS "pages_content_sheet_faqs_order_idx";
+DROP INDEX IF EXISTS "pages_content_sheet_faqs_parent_id_idx";
+ALTER TABLE "pages_content_sheet_faqs" DROP CONSTRAINT IF EXISTS "pages_content_sheet_faqs_parent_id_fk";
+DROP TABLE IF EXISTS "pages_content_sheet_faqs";
+DROP INDEX IF EXISTS "pages_content_sheet_items_order_idx";
+DROP INDEX IF EXISTS "pages_content_sheet_items_parent_id_idx";
+ALTER TABLE "pages_content_sheet_items" DROP CONSTRAINT IF EXISTS "pages_content_sheet_items_parent_id_fk";
+DROP TABLE IF EXISTS "pages_content_sheet_items";
+DROP INDEX IF EXISTS "pages_content_sheet_sections_order_idx";
+DROP INDEX IF EXISTS "pages_content_sheet_sections_parent_id_idx";
+ALTER TABLE "pages_content_sheet_sections" DROP CONSTRAINT IF EXISTS "pages_content_sheet_sections_parent_id_fk";
+DROP TABLE IF EXISTS "pages_content_sheet_sections";
+DROP INDEX IF EXISTS "pages_content_sheet_sections_items_order_idx";
+DROP INDEX IF EXISTS "pages_content_sheet_sections_items_parent_id_idx";
+ALTER TABLE "pages_content_sheet_sections_items" DROP CONSTRAINT IF EXISTS "pages_content_sheet_sections_items_parent_id_fk";
+DROP TABLE IF EXISTS "pages_content_sheet_sections_items";
+DROP INDEX IF EXISTS "pages_content_sheet_sections_paragraphs_order_idx";
+DROP INDEX IF EXISTS "pages_content_sheet_sections_paragraphs_parent_id_idx";
+ALTER TABLE "pages_content_sheet_sections_paragraphs" DROP CONSTRAINT IF EXISTS "pages_content_sheet_sections_paragraphs_parent_id_fk";
+DROP TABLE IF EXISTS "pages_content_sheet_sections_paragraphs";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_eyebrow";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_heading";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_heading_emphasis";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_subheading";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_body";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_closing";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_image_src";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_image_alt";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_primary_label";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_primary_href";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_secondary_label";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_secondary_href";
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "content_sheet_link_label";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_eyebrow";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_heading";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_heading_emphasis";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_subheading";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_body";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_closing";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_image_src";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_image_alt";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_primary_label";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_primary_href";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_secondary_label";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_secondary_href";
+ALTER TABLE "_pages_v" DROP COLUMN IF EXISTS "version_content_sheet_link_label";
+  `);
   await db.execute(sql`
 DROP INDEX IF EXISTS "_pages_v_version_content_article_faqs_order_idx";
 DROP INDEX IF EXISTS "_pages_v_version_content_article_faqs_parent_id_idx";

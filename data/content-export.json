@@ -245,7 +245,263 @@
           "title": "Dr. Thomas Santucci",
           "canonicalUrl": "/about/dr-thomas-santucci"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "about",
+        "content": {
+          "sheet": {
+            "eyebrow": "About Dr. Thomas Santucci",
+            "heading": "Thomas A. Santucci,",
+            "headingEmphasis": "DC, AFNI.",
+            "subheading": "Functional Neurology | Neurofeedback Specialist | Regenerative Medicine Innovator",
+            "body": "Founder & Clinical Director, NeuroIntegrative Care of Los Gatos, Los Gatos, California. 30+ Years Clinical Excellence in Neurometabolic & Functional Medicine.",
+            "closing": "",
+            "imageSrc": "/images/dr-santucci.webp",
+            "imageAlt": "Dr. Thomas Santucci",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "",
+            "items": [],
+            "sections": [
+              {
+                "eyebrow": "Education",
+                "heading": "From Georgetown to the exam room.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [
+                  {
+                    "body": "International Business Policy",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "Georgetown University · 1978",
+                    "title": "Bachelor of Science in Business Administration (BSBA)"
+                  },
+                  {
+                    "body": "Hayward, California",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "Doctor of Chiropractic (DC)",
+                    "title": "Life Chiropractic College West"
+                  }
+                ],
+                "key": "education"
+              },
+              {
+                "eyebrow": "Professional Experience",
+                "heading": "Founder & Clinical Director",
+                "body": "NeuroIntegrative Care of Los Gatos, California (Est. 1996 — 30+ Years)",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [
+                  {
+                    "value": "Built and led a multidisciplinary neurometabolic and functional neurology practice integrating Neurofeedback, Laser Therapy, Regenerative Medicine and advanced Functional Medicine."
+                  },
+                  {
+                    "value": "Developed and scaled virtual programs: Brain Brightening™ and Mynd Transformation Blueprint for cognitive optimization, longevity, and executive performance."
+                  },
+                  {
+                    "value": "Personally designed and executed decade-long intensive rehabilitation protocol following severe motor vehicle accident and traumatic brain injury — achieving full cognitive and functional restoration."
+                  }
+                ],
+                "items": [],
+                "key": "experience"
+              },
+              {
+                "eyebrow": "Clinical Focus Areas",
+                "heading": "Where his cases concentrate.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [
+                  {
+                    "value": "Cognitive Decline & Neurodegenerative Support"
+                  },
+                  {
+                    "value": "Metabolic & Toxic Load Recovery"
+                  },
+                  {
+                    "value": "Performance Optimization for Executives & Athletes"
+                  },
+                  {
+                    "value": "Concussion / Post-Concussion Syndrome"
+                  },
+                  {
+                    "value": "Stroke & Vestibular Rehabilitation"
+                  },
+                  {
+                    "value": "Chronic Pain & Spinal Conditions"
+                  },
+                  {
+                    "value": "Autoimmune & Chronic Conditions"
+                  }
+                ],
+                "items": [],
+                "key": "focus"
+              },
+              {
+                "eyebrow": "Speaking Engagements",
+                "heading": "Where he's presented.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [
+                  {
+                    "value": "Ageing Summit – Silicon Valley: Presentation on Alzheimer's Clinical Intervention"
+                  },
+                  {
+                    "value": "Academy of Comprehensive Integrated Medicine (ACIM): Presentation on Integrative Tech"
+                  },
+                  {
+                    "value": "NeuroMetabolic Group: Presentation on Neurofeedback and Complex Neurological Conditions"
+                  },
+                  {
+                    "value": "Pulse PEMF: Medical Training on operational strategies using PEMF in difficult cases"
+                  },
+                  {
+                    "value": "Functional Neurology group presentation on Integrated Multimodal Neurology"
+                  },
+                  {
+                    "value": "Academy of Comprehensive Integrated Medicine: Presentation on Effective Alzheimer's Therapies given to 500 doctor meeting"
+                  }
+                ],
+                "items": [],
+                "key": "speaking"
+              },
+              {
+                "eyebrow": "Outreach Media",
+                "heading": "Community reach-out authored by Dr. Santucci.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [
+                  {
+                    "value": "2000 – Vibrant Health Radio Show in SFO"
+                  },
+                  {
+                    "value": "2018 – Integrative Medicine Radio in Santa Cruz"
+                  },
+                  {
+                    "value": "2022 – New Podcast: The Medical Insider"
+                  }
+                ],
+                "items": [],
+                "key": "media"
+              },
+              {
+                "eyebrow": "Key Skills",
+                "heading": "",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [
+                  {
+                    "value": "Functional Neurology"
+                  },
+                  {
+                    "value": "Neurofeedback & qEEG"
+                  },
+                  {
+                    "value": "Laser, PEMF & Regenerative Modalities"
+                  },
+                  {
+                    "value": "Root-Cause Functional Medicine"
+                  },
+                  {
+                    "value": "Traumatic Brain Injury Rehabilitation"
+                  },
+                  {
+                    "value": "Clinical Education & Training"
+                  },
+                  {
+                    "value": "Biomarker Interpretation"
+                  },
+                  {
+                    "value": "Patient-Centered Outcome Measurement"
+                  }
+                ],
+                "items": [],
+                "key": "skills"
+              },
+              {
+                "eyebrow": "",
+                "heading": "Ready to have your case seen this way?",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "cta"
+              },
+              {
+                "eyebrow": "",
+                "heading": "",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [
+                  {
+                    "value": "Doctor of Chiropractic (DC) — Licensed in California"
+                  },
+                  {
+                    "value": "American Functional Neurology Institute (AFNI) Certified"
+                  },
+                  {
+                    "value": "Alzheimer's Recode II Certified Provider"
+                  },
+                  {
+                    "value": "The Listening Program Certified Provider"
+                  },
+                  {
+                    "value": "Board Certified in Neurofeedback (BCN)"
+                  },
+                  {
+                    "value": "Carrick Institute Neurology Programs — Extensive Postgraduate Training"
+                  },
+                  {
+                    "value": "Developmental Delays – Robert Melillo Neurology Training"
+                  },
+                  {
+                    "value": "Functional Medicine Institute — Applying Clinical Excellence Series"
+                  }
+                ],
+                "items": [],
+                "key": "credentials"
+              }
+            ],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -273,7 +529,92 @@
           "title": "Conditions",
           "canonicalUrl": "/conditions"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "hub",
+        "content": {
+          "sheet": {
+            "eyebrow": "Seven Doors In",
+            "heading": "Where does your story start?",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "Most of our patients arrive with a physical problem, and discover the real driver was somewhere no one had looked. Start where your symptoms point. The investigation goes deeper from there.",
+            "closing": "",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "Explore",
+            "items": [
+              {
+                "body": "Your immune system is attacking your own tissue. We find what's driving it, instead of only quieting the flare.",
+                "href": "/conditions/autoimmune-investigation",
+                "label": "Explore",
+                "src": "",
+                "alt": "Clinician in gloves preparing blood samples beside a laptop during an autoimmune workup",
+                "kicker": "autoimmune-investigation",
+                "title": "Autoimmune Investigation"
+              },
+              {
+                "body": "Brain fog, slipping memory, lost sharpness, with scans that don't match how you feel. We find why.",
+                "href": "/conditions/brain-brightening",
+                "label": "Explore",
+                "src": "",
+                "alt": "Woman meditating cross-legged on a mat in a sunlit room, representing brain brightening",
+                "kicker": "brain-brightening",
+                "title": "Brain Brightening"
+              },
+              {
+                "body": "A hit you were told to rest off, and never fully recovered from. Recovery doesn't have to be left to time.",
+                "href": "/conditions/concussion-post-trauma",
+                "label": "Explore",
+                "src": "",
+                "alt": "Man holding his face and glasses, appearing to struggle with post-concussion symptoms",
+                "kicker": "concussion-post-trauma",
+                "title": "Concussion & Post-Trauma Care"
+              },
+              {
+                "body": "Mold, metals, and chemical exposure show up first as brain fog, fatigue, and nerve pain. We test for what's actually there.",
+                "href": "/conditions/environmental-toxins",
+                "label": "Explore",
+                "src": "",
+                "alt": "Woman outdoors beside icons of factories, vehicle exhaust, household chemicals, water, and crop spraying",
+                "kicker": "environmental-toxins",
+                "title": "Environmental Toxins"
+              },
+              {
+                "body": "You're aging faster than you should be. We measure it, and give you a plan, not a supplement guess.",
+                "href": "/conditions/longevity-science",
+                "label": "Explore",
+                "src": "",
+                "alt": "Illustrated chromosomes inside a cell, representing biological aging and longevity testing",
+                "kicker": "longevity-science",
+                "title": "Longevity Science"
+              },
+              {
+                "body": "Every test came back 'normal', but you know something is wrong. This is what we specialize in.",
+                "href": "/conditions/idiopathic-unexplained",
+                "label": "Explore",
+                "src": "",
+                "alt": "Woman sitting on a sofa with a hand on her temple, looking for an explanation of unexplained symptoms",
+                "kicker": "idiopathic-unexplained",
+                "title": "Idiopathic / Unexplained Conditions"
+              },
+              {
+                "body": "FDA-Cleared Violet Laser Therapy",
+                "href": "/conditions/erchonia",
+                "label": "Explore",
+                "src": "",
+                "alt": "",
+                "kicker": "erchonia",
+                "title": "Erchonia"
+              }
+            ],
+            "sections": [],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -301,7 +642,331 @@
           "title": "How It Works",
           "canonicalUrl": "/how-it-works"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "how",
+        "content": {
+          "sheet": {
+            "eyebrow": "Our Approach",
+            "heading": "Neurometabolic Rejuvenation.",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "The brain and metabolism as one system, investigated with objective testing, rebuilt with non-invasive, drug-free technology.",
+            "closing": "",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "Explore",
+            "items": [],
+            "sections": [
+              {
+                "eyebrow": "Our Philosophy",
+                "heading": "",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [
+                  {
+                    "value": "Every neurological symptom, brain fog, imbalance, fatigue, slow concussion recovery, an autoimmune flare, an “idiopathic” diagnosis, has a"
+                  },
+                  {
+                    "value": "metabolic engine"
+                  },
+                  {
+                    "value": "underneath it. Neurons are the most energy-hungry cells in the body, so when energy production, inflammation, detox, blood sugar, or hormones break down, the brain and nervous system are the first to show it. We treat the brain and the metabolism as"
+                  },
+                  {
+                    "value": "one system"
+                  },
+                  {
+                    "value": ", and we use advanced, non-invasive technology, not medication, to find where that system broke down and to retrain, repair, and rebuild it."
+                  }
+                ],
+                "items": [],
+                "key": "philosophy"
+              },
+              {
+                "eyebrow": "The Investigation Toolkit",
+                "heading": "Five tools. Non-invasive. Drug-free.",
+                "body": "Advanced technology used together, matched to what the workup actually surfaces, so structural repair and nervous-system retraining progress at the same time.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [
+                  {
+                    "body": "Photobiomodulation: specific wavelengths absorbed by mitochondria to boost ATP and reduce inflammation at the source. Used to accelerate nerve and tissue repair and, applied transcranially, to support brain regions affected by injury or decline. Non-invasive, painless, drug-free.",
+                    "href": "/tools/violet-laser",
+                    "label": "Explore",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "Photobiomodulation",
+                    "title": "Violet Laser Therapy"
+                  },
+                  {
+                    "body": "Real-time, qEEG-guided EEG training that shows the brain its own activity and rewards healthier patterns. Over a course of sessions the brain learns to self-regulate (attention, sleep, emotional regulation, stress resilience) with no medication. Every protocol is individualized to the patient's brain map, then re-mapped to measure change. Home and remote options available (Myndlift).",
+                    "href": "/tools/neurofeedback",
+                    "label": "Explore",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "qEEG-Guided Training",
+                    "title": "Neurofeedback"
+                  },
+                  {
+                    "body": "Advanced, non-surgical therapies (including PRP and exosome-supported approaches) that stimulate the body's own repair in joints, connective tissue, and peripheral nerves. Frequently paired with neurofeedback and functional-neurology work so structural repair and nervous-system retraining progress together.",
+                    "href": "/tools/regenerative-solutions",
+                    "label": "Explore",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "Non-Surgical Repair",
+                    "title": "Regenerative Solutions"
+                  },
+                  {
+                    "body": "Computerized assessment (eye-movement tracking, posturography and balance, reaction-time and heart-rate-variability testing) pinpoints which neural circuits underperform, followed by targeted hands-on rehab that retrains those exact pathways.",
+                    "href": "/tools/functional-neurology",
+                    "label": "Explore",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "Circuit-Level Rehab",
+                    "title": "Functional Neurology"
+                  },
+                  {
+                    "body": "A panel far beyond a standard physical: Real Age (biological-age) testing, IntellxxDNA cognitive genomics, comprehensive DNA, neurotransmitter testing, and specialized labs, delivering an objective, data-driven picture of how you're aging and functioning.",
+                    "href": "/tools/longevity-testing",
+                    "label": "Explore",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "Beyond the Standard Physical",
+                    "title": "Longevity Testing"
+                  },
+                  {
+                    "body": "Pulsed electromagnetic field (PEMF) therapy delivers a low-level, rhythmic magnetic pulse to support circulation and cellular energy production at the tissue level. Used in-clinic as a supporting therapy alongside neurofeedback, functional neurology, and regenerative care. Non-invasive, painless, no downtime.",
+                    "href": "/tools/pemf",
+                    "label": "Explore",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "Pulsed Electromagnetic Field Therapy",
+                    "title": "Pulse PEMF"
+                  },
+                  {
+                    "body": "Targeted support for the body's own detox pathways once a metals, mold, or environmental-toxin trigger is identified, clearing the load that's driving inflammation rather than only treating the downstream symptoms.",
+                    "href": "/tools/detoxification",
+                    "label": "Explore",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "Removing the Trigger",
+                    "title": "Detoxification"
+                  }
+                ],
+                "key": "toolkit"
+              },
+              {
+                "eyebrow": "How It Works",
+                "heading": "A 10-week curriculum, built to change how your brain works.",
+                "body": "This curriculum provides a universal, progressive lifestyle foundation designed to support brain health, neuroplasticity, and neurological rehabilitation (including home neurofeedback such as Myndlift). It applies to everyone: those recovering from injury, managing cognitive or mood challenges, optimizing performance, or building long-term resilience.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [
+                  {
+                    "value": "A Progressive Lifestyle Foundation Program for Brain Health and Neurological Rehabilitation"
+                  },
+                  {
+                    "value": "The 10-week sequence distills the highest-leverage foundations used in a 30-year neurometabolic clinic model: reducing toxic and inflammatory burden, stabilizing metabolism and sleep, regulating the nervous system, and pairing those foundations with consistent home neurofeedback and long-term habit architecture."
+                  },
+                  {
+                    "value": "Modules are designed for weekly focus (approximately 1–2 hours of learning plus daily habits). Progress sequentially where possible, but adapt based on individual needs. This is educational support, not medical treatment. Consult qualified practitioners for personalized application, especially with existing conditions, medications, or history of concussion/TBI."
+                  },
+                  {
+                    "value": "This curriculum provides a complete, practical foundation that supports neurological rehabilitation for a broad audience while remaining compatible with home neurofeedback programs and the Brain Brightening virtual offering. Educational support only, not a substitute for individualized clinical care. Work with qualified practitioners when applying these principles to existing medical conditions."
+                  }
+                ],
+                "items": [
+                  {
+                    "body": "Identify and minimize common toxin exposures that increase oxidative stress and impair neurological function.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "01",
+                    "title": "Environmental Toxins & Reducing Brain Burden"
+                  },
+                  {
+                    "body": "Recognize how immune activation and inflammation affect the brain (neuroinflammation).",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "02",
+                    "title": "Autoimmune Triggers & Chronic Inflammation"
+                  },
+                  {
+                    "body": "Build a nutrient-dense, anti-inflammatory eating pattern that supplies raw materials for neuroplasticity and neurotransmitter production.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "03",
+                    "title": "Foundational Brain-Supportive Diet & Nutrition"
+                  },
+                  {
+                    "body": "Reduce chronic HPA-axis activation and support autonomic balance (sympathetic/parasympathetic).",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "04",
+                    "title": "Stress Regulation & Nervous System Balance"
+                  },
+                  {
+                    "body": "Prioritize restorative sleep, the primary window for glymphatic clearance, memory consolidation, and neural repair.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "05",
+                    "title": "Sleep Optimization for Neuroplasticity & Brain Detox"
+                  },
+                  {
+                    "body": "Use movement to increase BDNF, cerebral blood flow, and resilience.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "06",
+                    "title": "Movement, Exercise & Physical Activity for Brain Health"
+                  },
+                  {
+                    "body": "Universal principles applicable to history of head injury, sub-concussive exposure, or general brain protection.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "07",
+                    "title": "Concussion, TBI Awareness & Foundational Recovery Principles"
+                  },
+                  {
+                    "body": "Keep glucose and insulin steady to avoid energy crashes and inflammatory spikes that impair focus and mood.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "08",
+                    "title": "Blood Sugar Stability & Metabolic Brain Health"
+                  },
+                  {
+                    "body": "Weave consistent brain training (e.g., Myndlift sessions) with supportive daily cognitive practices.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "09",
+                    "title": "Integrating Neurofeedback, Cognitive Habits & Daily Brain Training"
+                  },
+                  {
+                    "body": "Consolidate gains into automatic routines and create a personal maintenance system.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "10",
+                    "title": "Building Sustainable Habits, Tracking Progress & Long-Term Resilience"
+                  }
+                ],
+                "key": "curriculum"
+              },
+              {
+                "eyebrow": "The Process",
+                "heading": "From assessment to treatment plan.",
+                "body": "qEEG brain mapping and psychological testing feed one treatment plan, reassessed periodically to confirm the plan is working.",
+                "imageSrc": "/images/brain-assessment/assessment-flow.jpg",
+                "imageAlt": "Flow diagram: patient intake leads to an initial assessment (qEEG brain mapping and psychological testing), which produces a treatment plan of CBT, DBT, VR, biofeedback, or neurofeedback, reassessed periodically over the treatment period",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [
+                  {
+                    "body": "Reduce burden and rebuild raw materials: toxins, inflammation, brain-supportive nutrition.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Weeks 1–3"
+                  },
+                  {
+                    "body": "Regulate the system: stress, sleep, and movement as platforms for neuroplasticity.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Weeks 4–6"
+                  },
+                  {
+                    "body": "Protect and stabilize: concussion/TBI principles and metabolic (blood sugar) brain health.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Weeks 7–8"
+                  },
+                  {
+                    "body": "Integrate and sustain: home neurofeedback habits plus a personal long-term resilience system.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Weeks 9–10"
+                  }
+                ],
+                "key": "process"
+              },
+              {
+                "eyebrow": "Implementation Tips",
+                "heading": "This curriculum runs alongside the Virtual Program.",
+                "body": "Start with the investigation, then layer in the modules that fit your workup, remote or in-clinic.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "Explore the Virtual Program",
+                "ctaHref": "/programs/virtual",
+                "closing": "",
+                "paragraphs": [
+                  {
+                    "value": "Start each week with a short educational overview plus 1–3 concrete actions."
+                  },
+                  {
+                    "value": "Use a simple journal or app to track 2–3 metrics per module."
+                  },
+                  {
+                    "value": "Layer rather than overhaul: many modules build on earlier ones (e.g., diet and sleep support toxin reduction and stress resilience)."
+                  },
+                  {
+                    "value": "Pair with professional guidance (functional neurology, nutrition, coaching) and any prescribed testing (qEEG, labs, neurotransmitter panels)."
+                  },
+                  {
+                    "value": "Progress is cumulative: cleaner inputs + regulated nervous system + consistent training = stronger neurological recovery potential."
+                  }
+                ],
+                "items": [],
+                "key": "tips"
+              }
+            ],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -329,7 +994,83 @@
           "title": "Technology",
           "canonicalUrl": "/technology"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "tech",
+        "content": {
+          "sheet": {
+            "eyebrow": "Our Technology",
+            "heading": "Non-invasive. Drug-free.",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "The instruments behind the investigation, used together and matched to what your workup actually surfaces.",
+            "closing": "",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "Part of your care plan",
+            "secondaryHref": "",
+            "linkLabel": "Explore",
+            "items": [
+              {
+                "body": "",
+                "href": "/tools/violet-laser",
+                "label": "Explore",
+                "src": "",
+                "alt": "",
+                "kicker": "Photobiomodulation",
+                "title": "Violet Laser Therapy"
+              },
+              {
+                "body": "",
+                "href": "/tools/neurofeedback",
+                "label": "Explore",
+                "src": "",
+                "alt": "",
+                "kicker": "qEEG-Guided Training",
+                "title": "qEEG & Neurofeedback"
+              },
+              {
+                "body": "",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "In-Clinic Technology",
+                "title": "Miracle Wave"
+              },
+              {
+                "body": "",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "In-Clinic Technology",
+                "title": "Neogen Neuropathy Treatment"
+              },
+              {
+                "body": "",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "In-Clinic Technology",
+                "title": "Pulse PEMF"
+              },
+              {
+                "body": "",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "In-Clinic Technology",
+                "title": "Thermal Photography"
+              }
+            ],
+            "sections": [],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -357,7 +1098,159 @@
           "title": "Programs",
           "canonicalUrl": "/programs"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "programs",
+        "content": {
+          "sheet": {
+            "eyebrow": "Programs",
+            "heading": "Three ways in.",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "Everyone starts the same way. Where it goes from there depends on what your investigation surfaces.",
+            "closing": "",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "",
+            "items": [],
+            "sections": [
+              {
+                "eyebrow": "The Front Door",
+                "heading": "New-Patient Investigation",
+                "body": "Everything starts with an investigation, a full consultation where Dr. Santucci reviews your complex history, isolates likely causes, and gives you a clinical impression that finally makes sense. The beginning of an actual answer.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "Book the Investigation",
+                "ctaHref": "/start",
+                "closing": "",
+                "paragraphs": [],
+                "items": [
+                  {
+                    "body": "Trusted by top neurology clinics and research institutions, we evaluate key aspects of your cognitive health, like memory, attention, processing speed, and executive function.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Two Industry-Leading Cognitive Assessments"
+                  },
+                  {
+                    "body": "You'll meet via phone with a provider who walks you through your results, what they mean, and next steps tailored to you.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "30-Minute 1-on-1 Phone Consultation"
+                  },
+                  {
+                    "body": "Get clear answers about where your brain stands today and whether early signs of decline are present, even before they show up in everyday life.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Personalized Brain Health Insights"
+                  },
+                  {
+                    "body": "A take-home handout and eBook of evidence-based strategies to protect and improve your cognitive function, plus an email series to help put them into action and ongoing access to the MyndLift app for continued guidance.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Educational Handout + Brain Health EBook"
+                  }
+                ],
+                "key": "front"
+              },
+              {
+                "eyebrow": "The Three Ways In",
+                "heading": "Start with one program. Grow it as the workup calls for.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [
+                  {
+                    "body": "Consultation, history, and clinical impression. The starting point for everyone.",
+                    "href": "/start",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "new-patient-investigation",
+                    "title": "New-Patient Investigation"
+                  },
+                  {
+                    "body": "A 10-week at-home neurometabolic program: remote QEEG unit tuned to your own healing frequencies, a weekly neurological support program, and clinician review calls with Dr. Santucci every 4 weeks. National.",
+                    "href": "/programs/virtual",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "virtual-program",
+                    "title": "The Virtual Program (Mynd Transformation Blueprint)"
+                  },
+                  {
+                    "body": "Programs are tailored after your investigation, based on what your workup requires.",
+                    "href": "/start",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "in-clinic-care-regenerative",
+                    "title": "In-Clinic Care & Regenerative"
+                  }
+                ],
+                "key": "ways"
+              },
+              {
+                "eyebrow": "The Virtual Program",
+                "heading": "An investigation with many of the same elements as our clinical consultations, anywhere in the country.",
+                "body": "A 10-week at-home neurometabolic program: remote QEEG unit tuned to your own healing frequencies, a weekly neurological support program, and clinician review calls with Dr. Santucci every 4 weeks. National.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "Explore the Virtual Program",
+                "ctaHref": "/programs/virtual",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "virtual"
+              },
+              {
+                "eyebrow": "Out-of-Town Services",
+                "heading": "Travel in. Continue the work from home.",
+                "body": "A dedicated set of remotely-delivered services for patients who travel in: Myndlift Virtual Neurofeedback, Remote Lab Testing and The Listening Program.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "See regenerative services",
+                "ctaHref": "/out-of-town",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "travel"
+              },
+              {
+                "eyebrow": "",
+                "heading": "Every program starts with the investigation.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "close"
+              }
+            ],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -385,7 +1278,106 @@
           "title": "Virtual Program",
           "canonicalUrl": "/programs/virtual"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "virtual",
+        "content": {
+          "sheet": {
+            "eyebrow": "The Virtual Program",
+            "heading": "Mynd Transformation Blueprint",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "A 30-year neurometabolic method, delivered to your home. National.",
+            "closing": "",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "Programs",
+            "items": [],
+            "sections": [
+              {
+                "eyebrow": "What's Included",
+                "heading": "",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [
+                  {
+                    "body": "",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Remote QEEG brain-training unit, tuned to your healing frequencies"
+                  },
+                  {
+                    "body": "",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Initial brain assessment to set your baseline"
+                  },
+                  {
+                    "body": "",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Weekly neurological support program"
+                  },
+                  {
+                    "body": "",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Guided video series"
+                  },
+                  {
+                    "body": "",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Welcome packet with program terms, contacts, and full 10-week schedule"
+                  },
+                  {
+                    "body": "",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Clinician review calls with Dr. Santucci every 4 weeks"
+                  },
+                  {
+                    "body": "",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Optional toxicity, DNA, and functional testing as needed"
+                  }
+                ],
+                "key": "included"
+              }
+            ],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -413,7 +1405,80 @@
           "title": "Regenerative Services",
           "canonicalUrl": "/out-of-town"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "travel",
+        "content": {
+          "sheet": {
+            "eyebrow": "Out-of-Town Services",
+            "heading": "Fly in for Detailed Assessment and Regenerative Services. Continue the support from home.",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "A dedicated tab for patients who travel in: many do, including a referral network flying down from Washington. Three remotely-delivered services, framed around Continuity, Access, and Oversight.",
+            "closing": "Every workup starts with you, wherever you live.",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "Programs",
+            "items": [
+              {
+                "body": "A take-home EEG system, remotely programmed and reviewed, with the same individualized progression as in-office.",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "",
+                "title": "Myndlift Virtual Neurofeedback"
+              },
+              {
+                "body": "Advanced functional panels via national labs and mobile phlebotomy near the patient.",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "",
+                "title": "Remote Laboratory Testing"
+              },
+              {
+                "body": "Research-backed, music-based auditory training done at home, supervised remotely.",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "",
+                "title": "The Listening Program (TLP)"
+              }
+            ],
+            "sections": [
+              {
+                "eyebrow": "",
+                "heading": "",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [
+                  {
+                    "value": "Continuity"
+                  },
+                  {
+                    "value": "Access"
+                  },
+                  {
+                    "value": "Oversight"
+                  }
+                ],
+                "items": [],
+                "key": "framing"
+              }
+            ],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -441,7 +1506,173 @@
           "title": "Locations",
           "canonicalUrl": "/locations"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "places",
+        "content": {
+          "sheet": {
+            "eyebrow": "Locations We Serve",
+            "heading": "One clinic in Los Gatos. Patients from all over the Bay.",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "Our practice is based in downtown Los Gatos, but the drive is rarely the deciding factor for patients who've run out of answers elsewhere. Find your city below for the specifics on getting here.",
+            "closing": "Every workup starts the same way, wherever you're driving from.",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "Visit This Page",
+            "items": [
+              {
+                "body": "Serving Los Gatos and the greater West Valley.",
+                "href": "/locations/los-gatos",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "los-gatos",
+                "title": "Los Gatos"
+              },
+              {
+                "body": "Serving Campbell and surrounding areas.",
+                "href": "/locations/campbell",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "campbell",
+                "title": "Campbell"
+              },
+              {
+                "body": "Serving San Jose, Almaden Valley, Willow Glen, and Cambrian Park.",
+                "href": "/locations/san-jose",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "san-jose",
+                "title": "San Jose"
+              },
+              {
+                "body": "Serving Morgan Hill, Gilroy, and South Santa Clara County.",
+                "href": "/locations/morgan-hill",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "morgan-hill",
+                "title": "Morgan Hill"
+              },
+              {
+                "body": "Serving Santa Cruz, Scotts Valley, and the greater Monterey Bay area.",
+                "href": "/locations/santa-cruz",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "santa-cruz",
+                "title": "Santa Cruz"
+              },
+              {
+                "body": "Serving Aptos, Capitola, and Soquel.",
+                "href": "/locations/aptos",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "aptos",
+                "title": "Aptos"
+              },
+              {
+                "body": "Serving Saratoga and the surrounding foothill neighborhoods.",
+                "href": "/locations/saratoga",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "saratoga",
+                "title": "Saratoga"
+              },
+              {
+                "body": "Serving Monte Sereno and the Los Gatos border neighborhoods.",
+                "href": "/locations/monte-sereno",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "monte-sereno",
+                "title": "Monte Sereno"
+              },
+              {
+                "body": "Serving Cupertino and the West Valley tech corridor.",
+                "href": "/locations/cupertino",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "cupertino",
+                "title": "Cupertino"
+              },
+              {
+                "body": "Serving Santa Clara and the surrounding tech corridor.",
+                "href": "/locations/santa-clara",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "santa-clara",
+                "title": "Santa Clara"
+              },
+              {
+                "body": "Serving Sunnyvale and the surrounding Peninsula tech corridor.",
+                "href": "/locations/sunnyvale",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "sunnyvale",
+                "title": "Sunnyvale"
+              },
+              {
+                "body": "Serving Mountain View and the surrounding Peninsula.",
+                "href": "/locations/mountain-view",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "mountain-view",
+                "title": "Mountain View"
+              },
+              {
+                "body": "Serving Palo Alto and the surrounding Peninsula.",
+                "href": "/locations/palo-alto",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "palo-alto",
+                "title": "Palo Alto"
+              },
+              {
+                "body": "Serving Los Altos and the surrounding foothill communities.",
+                "href": "/locations/los-altos",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "los-altos",
+                "title": "Los Altos"
+              },
+              {
+                "body": "Serving Milpitas and the North San Jose corridor.",
+                "href": "/locations/milpitas",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "milpitas",
+                "title": "Milpitas"
+              },
+              {
+                "body": "Serving Scotts Valley and the San Lorenzo Valley.",
+                "href": "/locations/scotts-valley",
+                "label": "Visit This Page",
+                "src": "",
+                "alt": "",
+                "kicker": "scotts-valley",
+                "title": "Scotts Valley"
+              }
+            ],
+            "sections": [],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -469,7 +1700,94 @@
           "title": "Patient Stories",
           "canonicalUrl": "/results"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "stories",
+        "content": {
+          "sheet": {
+            "eyebrow": "Patient Stories",
+            "heading": "Eight investigations. Eight answers.",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "The workup that finally named the driver, and what changed after it did.",
+            "closing": "",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "",
+            "items": [],
+            "sections": [
+              {
+                "eyebrow": "In Their Own Words",
+                "heading": "Watch patients describe what changed.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "videos"
+              },
+              {
+                "eyebrow": "The Cases",
+                "heading": "Eight patients. Eight investigations.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "Cross-sector case",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "cases"
+              },
+              {
+                "eyebrow": "Measured Outcomes",
+                "heading": "Objective numbers, plainly stated.",
+                "body": "Strength, range-of-motion, and brain-mapping measurements from individual patients, stated with attribution and timeframe where known. Every entry represents one patient's workup, not a typical or guaranteed result.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "measures"
+              },
+              {
+                "eyebrow": "In Their Words",
+                "heading": "What patients are saying.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "View all Google reviews",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "words"
+              },
+              {
+                "eyebrow": "Disclosure",
+                "heading": "Your investigation starts the same way each of these did.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "close"
+              }
+            ],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -497,7 +1815,85 @@
           "title": "Start Here",
           "canonicalUrl": "/start"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "begin",
+        "content": {
+          "sheet": {
+            "eyebrow": "Start Here",
+            "heading": "Start with the investigation.",
+            "headingEmphasis": "Everything follows from a real answer.",
+            "subheading": "",
+            "body": "",
+            "closing": "",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "",
+            "items": [],
+            "sections": [
+              {
+                "eyebrow": "What You Get From Your Investigation",
+                "heading": "A full consultation with Dr. Santucci.",
+                "body": "A full consultation with Dr. Santucci. He reviews your complete history, takes your own account seriously as real evidence, isolates the likely causes, and gives you a clinical impression that finally fits. You leave understanding what's actually being investigated and why.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "get"
+              },
+              {
+                "eyebrow": "What To Expect Next",
+                "heading": "From investigation to program.",
+                "body": "If it's a fit, your investigation moves into testing, brain mapping, lab and toxin panels, to confirm the path. Programs are built around what we find, whether in-clinic or the at-home virtual program.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "See the programs",
+                "ctaHref": "/programs",
+                "closing": "",
+                "paragraphs": [
+                  {
+                    "value": "Priced after the investigation"
+                  }
+                ],
+                "items": [],
+                "key": "next"
+              },
+              {
+                "eyebrow": "An Honest Fit Note",
+                "heading": "",
+                "body": "Complex problems aren't solved in a single appointment.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "note"
+              },
+              {
+                "eyebrow": "Ready",
+                "heading": "Book your investigation.",
+                "body": "Fill out the form above, or reach us directly.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "Or Call",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "book"
+              }
+            ],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -525,7 +1921,101 @@
           "title": "Blog",
           "canonicalUrl": "/blog"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "journal",
+        "content": {
+          "sheet": {
+            "eyebrow": "Blog",
+            "heading": "Insights on joint pain,",
+            "headingEmphasis": "nerve health, and drug-free recovery.",
+            "subheading": "",
+            "body": "Articles from our team on what may be driving your symptoms, and the nonsurgical options worth understanding first.",
+            "closing": "",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "",
+            "items": [
+              {
+                "body": "DNA testing can be a useful wellness clue, but your DNA is not a crystal ball. Here's what it may reveal, and where its limits begin.",
+                "href": "/blog/understanding-dna-testing-for-personalized-wellness",
+                "label": "October 6, 2026",
+                "src": "/images/blog/understanding-dna-testing-for-personalized-wellness.webp",
+                "alt": "Close-up of a DNA helix, representing genetic testing used in personalized wellness planning",
+                "kicker": "Personalized Wellness",
+                "title": "Understanding DNA Testing for Personalized Wellness"
+              },
+              {
+                "body": "When restless nights and afternoon fatigue keep showing up, hormonal shifts may be part of the picture, but they are never the only possible explanation.",
+                "href": "/blog/how-hormones-can-affect-sleep-energy-and-daily-health",
+                "label": "September 29, 2026",
+                "src": "/images/blog/how-hormones-can-affect-sleep-energy-and-daily-health.jpg",
+                "alt": "Person resting in bed at night, representing how hormones can affect sleep, energy, and daily health",
+                "kicker": "Sleep, Energy & Hormones",
+                "title": "How Hormones Can Affect Sleep, Energy, and Daily Health"
+              },
+              {
+                "body": "Knee pain can turn a fall hike from a welcome break into a stressful guessing game.",
+                "href": "/blog/fall-hiking-knee-pain-when-injections-may-help",
+                "label": "September 22, 2026",
+                "src": "/images/blog/fall-hiking-knee-pain.webp",
+                "alt": "Hiker seated on a rock overlooking a fall trail, resting a hand on her knee beside a backpack and trekking poles",
+                "kicker": "Joint Health & Mobility",
+                "title": "Get Back to Fall Trails with Confident Knee Support"
+              },
+              {
+                "body": "Surgery can be appropriate for some conditions, but it is not the right first step for every person. Here's how to compare your options.",
+                "href": "/blog/surgery-vs-regenerative-orthopedics-for-joint-pain",
+                "label": "September 15, 2026",
+                "src": "/images/blog/surgery-vs-regenerative-orthopedics-for-joint-pain.webp",
+                "alt": "Active adult pausing on outdoor stairs while holding an aching knee, representing joint pain that makes movement feel uncertain",
+                "kicker": "Regenerative Medicine",
+                "title": "Choosing Between Surgery and Regenerative Orthopedics"
+              },
+              {
+                "body": "Slower thinking, forgetfulness, and trouble focusing are real, but brain fog is not a diagnosis by itself. Here's how a personalized evaluation can help.",
+                "href": "/blog/should-you-consider-cognitive-improvement-therapy-for-brain-fog",
+                "label": "September 8, 2026",
+                "src": "/images/blog/how-cognitive-improvement-therapy-may-help-brain-fog.jpg",
+                "alt": "Person experiencing brain fog, representing difficulty with focus and clear thinking",
+                "kicker": "Cognitive Health",
+                "title": "Should You Consider Cognitive Improvement Therapy for Brain Fog?"
+              },
+              {
+                "body": "Joint pain can make your favorite activities feel less certain. Here's how a personalized, physician-guided evaluation helps determine whether PRP may be a fit.",
+                "href": "/blog/understanding-prp-therapy-for-active-adults-with-joint-pain",
+                "label": "September 1, 2026",
+                "src": "/images/blog/how-prp-therapy-may-support-active-aching-joints.webp",
+                "alt": "Active adult sitting on a trail bench holding an aching knee, representing joint pain that limits movement",
+                "kicker": "Regenerative Medicine",
+                "title": "Understanding PRP Therapy for Active Adults with Joint Pain"
+              },
+              {
+                "body": "Burning, tingling, or numb feet at night are not something you simply have to accept. Here's why an individualized evaluation matters and what may help.",
+                "href": "/blog/when-burning-feet-disrupt-sleep-neuropathy-treatment",
+                "label": "August 21, 2026",
+                "src": "/images/blog/relief-options-for-burning-feet-and-nighttime-nerve-pain.webp",
+                "alt": "Person resting comfortably at night after nerve pain relief",
+                "kicker": "Nerve Health",
+                "title": "When Burning Feet Disrupt Sleep: Neuropathy Treatment in Los Gatos"
+              },
+              {
+                "body": "A knee that protests on the trail, a shoulder that tightens after tennis. Here's how laser therapy may fit into a broader plan for comfortable movement.",
+                "href": "/blog/can-laser-therapy-help-you-stay-active-through-late-summer-joint-pain",
+                "label": "August 14, 2026",
+                "src": "/images/blog/stay-active-with-laser-therapy-for-joint-pain.webp",
+                "alt": "Active adult hiking outdoors despite joint discomfort",
+                "kicker": "Joint Health & Mobility",
+                "title": "Can Laser Therapy Help You Stay Active Through Late-Summer Joint Pain?"
+              }
+            ],
+            "sections": [],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -582,7 +2072,164 @@
           "title": "Resources",
           "canonicalUrl": "/resources"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "guides",
+        "content": {
+          "sheet": {
+            "eyebrow": "Resources",
+            "heading": "Straight answers to the questions patients actually ask.",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "",
+            "closing": "",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "Read More",
+            "items": [
+              {
+                "body": "",
+                "href": "/resources/brain-fog-warning-signs",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "Brain Fog",
+                "title": "What Are the Warning Signs of Brain Fog?"
+              },
+              {
+                "body": "",
+                "href": "/resources/is-neurofeedback-effective",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "Neurofeedback",
+                "title": "Is Neurofeedback Actually Effective?"
+              },
+              {
+                "body": "",
+                "href": "/resources/what-does-neurofeedback-do",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "Neurofeedback",
+                "title": "What Does Neurofeedback Therapy Actually Do?"
+              },
+              {
+                "body": "",
+                "href": "/resources/neurofeedback-downsides-and-limitations",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "Neurofeedback",
+                "title": "What Is the Downside of Neurofeedback?"
+              },
+              {
+                "body": "",
+                "href": "/resources/what-does-pemf-therapy-do",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "PEMF Therapy",
+                "title": "What Does PEMF Therapy Actually Do?"
+              },
+              {
+                "body": "",
+                "href": "/resources/pemf-therapy-side-effects-and-safety",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "PEMF Therapy",
+                "title": "What Are the Side Effects of PEMF Therapy?"
+              },
+              {
+                "body": "",
+                "href": "/resources/how-often-for-pemf-therapy",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "PEMF Therapy",
+                "title": "How Often Should You Do PEMF Therapy?"
+              },
+              {
+                "body": "",
+                "href": "/resources/heavy-metal-toxicity-symptoms",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "Detoxification",
+                "title": "What Are the Symptoms of Having Heavy Metals in Your Body?"
+              },
+              {
+                "body": "",
+                "href": "/resources/how-to-flush-heavy-metals-from-the-body",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "Detoxification",
+                "title": "How Do You Flush Heavy Metals Out of Your Body?"
+              },
+              {
+                "body": "",
+                "href": "/resources/how-long-heavy-metals-take-to-leave-the-body",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "Detoxification",
+                "title": "How Long Does It Take for Heavy Metals to Leave the Body?"
+              },
+              {
+                "body": "",
+                "href": "/resources/how-to-tell-if-mold-is-making-you-sick",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "Mold & Toxin Illness",
+                "title": "How Do You Tell If Mold Is Making You Sick?"
+              },
+              {
+                "body": "",
+                "href": "/resources/mold-toxicity-warning-signs",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "Mold & Toxin Illness",
+                "title": "What Are the Warning Signs of Mold Toxicity?"
+              },
+              {
+                "body": "",
+                "href": "/resources/mold-exposure-recovery-timeline",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "Mold & Toxin Illness",
+                "title": "How Long Does It Take to Heal From Mold Exposure?"
+              },
+              {
+                "body": "",
+                "href": "/resources/chronic-fatigue-syndrome-symptoms",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "Chronic Fatigue & Sleep",
+                "title": "What Are the Symptoms of Chronic Fatigue Syndrome?"
+              },
+              {
+                "body": "",
+                "href": "/resources/conditions-mistaken-for-chronic-fatigue-syndrome",
+                "label": "Read More",
+                "src": "",
+                "alt": "",
+                "kicker": "Chronic Fatigue & Sleep",
+                "title": "What Is Mistaken for Chronic Fatigue Syndrome?"
+              }
+            ],
+            "sections": [],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -610,7 +2257,28 @@
           "title": "Book a Free Discovery Call",
           "canonicalUrl": "/brain-assessment"
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "assess",
+        "content": {
+          "sheet": {
+            "eyebrow": "Free Discovery Call",
+            "heading": "Start with a conversation, not a form.",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "Book a free discovery call. No prescriptions, no obligation.",
+            "closing": "",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "",
+            "items": [],
+            "sections": [],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -641,7 +2309,28 @@
           "noFollow": true,
           "excludeFromSitemap": true
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "assessDone",
+        "content": {
+          "sheet": {
+            "eyebrow": "Next Step",
+            "heading": "You've finished the assessment.",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "Your results are scored against your age group and sent to the clinic. If you'd like someone to walk through them with you, book a free discovery call — no obligation.",
+            "closing": "",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "",
+            "items": [],
+            "sections": [],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -672,7 +2361,28 @@
           "noFollow": true,
           "excludeFromSitemap": true
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "assessError",
+        "content": {
+          "sheet": {
+            "eyebrow": "Next Step",
+            "heading": "We couldn't open that assessment.",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "Something went wrong starting your session. Book a free discovery call, or call the office if you need help right away.",
+            "closing": "That link has expired. Book a free discovery call and the clinic can get you a fresh session.",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "",
+            "items": [],
+            "sections": [],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -702,7 +2412,242 @@
           "noIndex": true,
           "excludeFromSitemap": true
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "offer",
+        "content": {
+          "sheet": {
+            "eyebrow": "Free Discovery Call · NeuroIntegrative Care of Los Gatos",
+            "heading": "You're not imagining it.",
+            "headingEmphasis": "fully investigated",
+            "subheading": "You've just never been",
+            "body": "Book a free discovery call to start a 30-year, root-cause investigation into the brain, metabolism, and nervous system. Drug-free. No obligation. Limited spots.",
+            "closing": "",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "",
+            "items": [
+              {
+                "body": "Google Reviews",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "",
+                "title": "5★"
+              },
+              {
+                "body": "Years Treating Patients",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "",
+                "title": "30+"
+              },
+              {
+                "body": "Doctor-Led Care",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "",
+                "title": "1:1"
+              }
+            ],
+            "sections": [
+              {
+                "eyebrow": "Sound Familiar?",
+                "heading": "The moments you've been calling “just stress.”",
+                "body": "One moment like this doesn't mean anything on its own. But if more than one sounds familiar, it deserves more than another excuse about stress, sleep, or getting older.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "This isn't about assuming the worst. It's about not waiting until the changes become impossible to ignore.",
+                "paragraphs": [],
+                "items": [
+                  {
+                    "body": "You've used it a thousand times. Then it's just gone, and everyone's waiting for you to finish.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "A word disappears mid-sentence."
+                  },
+                  {
+                    "body": "You don't remember asking. They insist you did.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "“You already asked me that.”"
+                  },
+                  {
+                    "body": "Not just misplaced, you have no memory of putting them there at all.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Keys turn up somewhere that makes no sense."
+                  },
+                  {
+                    "body": "You stand there trying to remember what you needed, and it's gone.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "You forget why you walked into the room."
+                  },
+                  {
+                    "body": "For a few seconds you can't remember which way to turn, then it comes back.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "A familiar road looks unfamiliar."
+                  },
+                  {
+                    "body": "Repeating stories, forgetting conversations, more withdrawn or anxious than before.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Mom or Dad seems like a different person."
+                  }
+                ],
+                "key": "signs"
+              },
+              {
+                "eyebrow": "The Offer",
+                "heading": "Start with a free discovery call.",
+                "body": "It costs nothing, takes minutes, and turns “something feels off” into data you can actually look at.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "Book a FREE Discovery Call",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [
+                  {
+                    "body": "Memory, attention, and reasoning, measured rather than guessed.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "A short set of cognitive tasks"
+                  },
+                  {
+                    "body": "You see where you actually sit, not a vague impression.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Scored against your age group"
+                  },
+                  {
+                    "body": "Delivered through Creyos, our assessment partner.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Run on a secure platform"
+                  }
+                ],
+                "key": "offer"
+              },
+              {
+                "eyebrow": "How It Works",
+                "heading": "From assessment to treatment plan.",
+                "body": "qEEG brain mapping and psychological testing feed one treatment plan, reassessed periodically to confirm the plan is working.",
+                "imageSrc": "/images/brain-assessment/assessment-flow.jpg",
+                "imageAlt": "Flow diagram: patient intake leads to an initial assessment (qEEG brain mapping and psychological testing), which produces a treatment plan of CBT, DBT, VR, biofeedback, or neurofeedback, reassessed periodically over the treatment period",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [
+                  {
+                    "body": "Reduce burden and rebuild raw materials: toxins, inflammation, brain-supportive nutrition.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Weeks 1–3"
+                  },
+                  {
+                    "body": "Regulate the system: stress, sleep, and movement as platforms for neuroplasticity.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Weeks 4–6"
+                  },
+                  {
+                    "body": "Protect and stabilize: concussion/TBI principles and metabolic (blood sugar) brain health.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Weeks 7–8"
+                  },
+                  {
+                    "body": "Integrate and sustain: home neurofeedback habits plus a personal long-term resilience system.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "",
+                    "title": "Weeks 9–10"
+                  }
+                ],
+                "key": "flow"
+              },
+              {
+                "eyebrow": "Patient Reviews",
+                "heading": "What patients say after being properly looked at.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "Individual results; outcomes vary.",
+                "paragraphs": [],
+                "items": [],
+                "key": "reviews"
+              },
+              {
+                "eyebrow": "Publications",
+                "heading": "",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "publications"
+              }
+            ],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -732,7 +2677,70 @@
           "noIndex": true,
           "excludeFromSitemap": true
         },
-        "_status": "draft"
+        "_status": "draft",
+        "template": "offerThanks",
+        "content": {
+          "sheet": {
+            "eyebrow": "You're Booked In",
+            "heading": "Thank you. We'll be in touch shortly.",
+            "headingEmphasis": "",
+            "subheading": "Choose a time",
+            "body": "Your request for a free discovery call has been received. Pick a time below, or we'll reach out if you'd rather we call you.",
+            "closing": "Need to reach us sooner?",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "669-257-6940",
+            "primaryHref": "tel:+16692576940",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "",
+            "items": [
+              {
+                "body": "A member of our care team reaches out within one business day to confirm your free discovery call.",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "",
+                "title": "We'll call you shortly."
+              },
+              {
+                "body": "You'll get a confirmation email with everything you need for the call.",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "",
+                "title": "Check your inbox."
+              },
+              {
+                "body": "No paperwork required yet — just be ready to describe what's been going on.",
+                "href": "",
+                "label": "",
+                "src": "",
+                "alt": "",
+                "kicker": "",
+                "title": "Come ready to talk."
+              }
+            ],
+            "sections": [
+              {
+                "eyebrow": "Patient Reviews",
+                "heading": "What patients say after being properly looked at.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "Individual results; outcomes vary.",
+                "paragraphs": [],
+                "items": [],
+                "key": "reviews"
+              }
+            ],
+            "faqs": []
+          }
+        }
       }
     },
     {
@@ -23083,7 +25091,87 @@
         "path": "/free-discovery-call/video",
         "legacyId": "pages:/free-discovery-call/video",
         "sourceUrl": "/free-discovery-call/video",
-        "_status": "draft"
+        "_status": "draft",
+        "template": "offerVideo",
+        "content": {
+          "sheet": {
+            "eyebrow": "Detox Detective Program",
+            "heading": "Watch This Video to Discover the Detox Detective Program",
+            "headingEmphasis": "",
+            "subheading": "",
+            "body": "For people experiencing fatigue, brain fog, memory issues, stubborn weight, or other unexplained symptoms despite normal routine labs.",
+            "closing": "Choose a time on the next page. He accepts only five new patients per month.",
+            "imageSrc": "",
+            "imageAlt": "",
+            "primaryLabel": "",
+            "primaryHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "linkLabel": "",
+            "items": [],
+            "sections": [
+              {
+                "eyebrow": "Three-Step Approach",
+                "heading": "Find it. Trace it. Clear it.",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "approach"
+              },
+              {
+                "eyebrow": "",
+                "heading": "Can't find it, can't fix it.",
+                "body": "I want you to be the detective of your own health.",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [],
+                "key": "quote"
+              },
+              {
+                "eyebrow": "Two Offers",
+                "heading": "Start with a FREE discovery call",
+                "body": "",
+                "imageSrc": "",
+                "imageAlt": "",
+                "ctaLabel": "",
+                "ctaHref": "",
+                "closing": "",
+                "paragraphs": [],
+                "items": [
+                  {
+                    "body": "Discuss symptoms, history, and whether the program is a fit.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "Free",
+                    "title": "FREE discovery call with Dr. Santucci"
+                  },
+                  {
+                    "body": "Testing, a one-on-one results review, source investigation, and a personalized plan. He accepts only five new patients per month.",
+                    "href": "",
+                    "label": "",
+                    "src": "",
+                    "alt": "",
+                    "kicker": "Program",
+                    "title": "Detox Detective Program"
+                  }
+                ],
+                "key": "offers"
+              }
+            ],
+            "faqs": []
+          }
+        }
       }
     }
   ],

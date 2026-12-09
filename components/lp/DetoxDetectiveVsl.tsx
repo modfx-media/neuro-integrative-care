@@ -13,6 +13,7 @@ import {
 import Reveal from "@/components/Reveal";
 import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { LP_THANK_YOU_PATH } from "@/lib/ghl-form";
+import { offerVideoPage, type Sheet } from "@/content/defaults/marketing";
 
 const STEPS = [
   {
@@ -138,9 +139,11 @@ const TISSUES: {
 function BookCta({
   className = "",
   align = "center",
+  note = offerVideoPage.closing,
 }: {
   className?: string;
   align?: "center" | "start";
+  note?: string;
 }) {
   return (
     <div
@@ -150,14 +153,13 @@ function BookCta({
       <p
         className={`mt-4 max-w-md text-sm leading-relaxed text-muted ${align === "start" ? "text-center lg:text-left" : "text-center"}`}
       >
-        Choose a time on the next page. He accepts only five new patients per
-        month.
+        {note}
       </p>
     </div>
   );
 }
 
-export default function DetoxDetectiveVsl() {
+export default function DetoxDetectiveVsl({ copy = offerVideoPage }: { copy?: Sheet } = {}) {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-ink pt-28 text-paper lg:pt-32">
@@ -168,15 +170,13 @@ export default function DetoxDetectiveVsl() {
         <div className="relative mx-auto max-w-5xl px-6 pb-28 text-center lg:px-10 lg:pb-32">
           <Reveal>
             <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b">
-              Detox Detective Program
+              {copy.eyebrow}
             </p>
             <h1 className="mt-5 font-serif text-4xl leading-tight tracking-tight sm:text-5xl lg:text-[3.4rem]">
-              Watch This Video to Discover the Detox Detective Program
+              {copy.heading}
             </h1>
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-paper/80">
-              For people experiencing fatigue, brain fog, memory issues,
-              stubborn weight, or other unexplained symptoms despite normal
-              routine labs.
+              {copy.body}
             </p>
           </Reveal>
 

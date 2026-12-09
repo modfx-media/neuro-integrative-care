@@ -102,12 +102,18 @@ async function main() {
   const payload = await getPayload({ config });
   let created = 0;
   let updated = 0;
+  const importGlobals = process.env.CMS_IMPORT_GLOBALS === "1";
 
   console.log(
-    `${apply ? "Applying" : "Dry run"} ${exported.records.length} records as drafts`,
+    `${apply ? "Applying" : "Dry run"} ${exported.records.length} records as drafts` +
+      (exported.globals
+        ? importGlobals
+          ? " (globals included)"
+          : " (globals skipped; set CMS_IMPORT_GLOBALS=1 to write header, footer, and site settings)"
+        : ""),
   );
 
-  if (exported.globals && apply) {
+  if (exported.globals && apply && importGlobals) {
     for (const [slug, data] of Object.entries(exported.globals)) {
       try {
         await payload.updateGlobal({

@@ -5,6 +5,8 @@ import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { assessPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 
 
@@ -38,7 +40,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/brain-assessment", metadataFallback);
 }
 
-export default function BrainAssessmentPage() {
+export default async function BrainAssessmentPage() {
+  const copy = await getPageContent("/brain-assessment", assessPage, "sheet");
   return (
     <CMSRoute path={"/brain-assessment"}>
     <>
@@ -63,11 +66,11 @@ export default function BrainAssessmentPage() {
             offset={12}
             className="text-center font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b"
           >
-            Free Discovery Call
+            {copy.eyebrow}
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="text-center font-serif text-4xl leading-[1.05] tracking-tight text-paper sm:text-5xl">
-              Start with a conversation, not a form.
+              {copy.heading}
             </h1>
           </Reveal>
           <Reveal
@@ -76,7 +79,7 @@ export default function BrainAssessmentPage() {
             offset={16}
             className="mx-auto mt-8 max-w-xl text-center text-lg leading-relaxed text-paper/80"
           >
-            Book a free discovery call. No prescriptions, no obligation.
+            {copy.body}
           </Reveal>
 
           <Reveal delay={520} offset={24} className="mt-12 flex justify-center">

@@ -52,15 +52,21 @@ interface SixDoorsGridProps {
   /** Condition slugs to hide from this grid — e.g. Erchonia is a service, not a vertical, so it's excluded from the homepage cover grid while still keeping its own condition page. */
   excludeSlugs?: string[];
   doors?: HomeContent["doors"];
+  doorsEyebrow?: string;
+  linkLabel?: string;
+  cards?: { slug: string; name: string; heroLine: string; cardImageAlt?: string }[];
 }
 
 export default function SixDoorsGrid({
   headingLevel = "h2",
   excludeSlugs = [],
   doors = homeDefaults.doors,
+  doorsEyebrow,
+  linkLabel = "Explore",
+  cards,
 }: SixDoorsGridProps = {}) {
   const Heading = headingLevel;
-  const visibleConditions = conditions.filter(
+  const visibleConditions = (cards ?? conditions).filter(
     (condition) => !excludeSlugs.includes(condition.slug),
   );
   const doorCountWord =
@@ -75,7 +81,7 @@ export default function SixDoorsGrid({
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal className="max-w-3xl">
           <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-            {doorCountWord} Doors In
+            {doorsEyebrow ?? `${doorCountWord} Doors In`}
           </p>
           <Heading className="mt-3 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
             {doors.heading}
@@ -164,7 +170,7 @@ export default function SixDoorsGrid({
                 </div>
 
                 <div className="relative mt-6 flex items-center gap-2 border-t border-amber/25 pt-5 font-mono font-semibold text-[12px] uppercase tracking-[0.18em] text-amber-b transition-colors group-hover:text-amber">
-                  Explore
+                  {linkLabel}
                   <span
                     aria-hidden="true"
                     className="h-px w-4 bg-current transition-all duration-500 group-hover:w-6"

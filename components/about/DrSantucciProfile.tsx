@@ -17,6 +17,11 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import PublicationsSection from "@/components/about/PublicationsSection";
+import type { Sheet } from "@/content/defaults/marketing";
+
+function sectionOf(copy: Sheet | undefined, key: string) {
+  return copy?.sections.find((section) => section.key === key);
+}
 
 export const YEARS_IN_PRACTICE = "30+";
 
@@ -264,6 +269,7 @@ export default function DrSantucciProfile({
   showPublications = true,
   showRecoveryStory = true,
   afterTraining,
+  copy,
 }: {
   linkProgramNames?: boolean;
   afterStats?: React.ReactNode;
@@ -284,7 +290,25 @@ export default function DrSantucciProfile({
   showPublications?: boolean;
   showRecoveryStory?: boolean;
   afterTraining?: React.ReactNode;
+  copy?: Sheet;
 }) {
+  const education = sectionOf(copy, "education");
+  const experience = sectionOf(copy, "experience");
+  const focus = sectionOf(copy, "focus");
+  const speaking = sectionOf(copy, "speaking");
+  const media = sectionOf(copy, "media");
+  const skills = sectionOf(copy, "skills");
+  const credentials = sectionOf(copy, "credentials");
+  const cta = sectionOf(copy, "cta");
+  const educationRows = education?.items.length
+    ? education.items.map((row) => ({ period: row.kicker, title: row.title, detail: row.body }))
+    : EDUCATION;
+  const experienceBullets = experience?.paragraphs.length ? experience.paragraphs : EXPERIENCE_BULLETS;
+  const focusAreas = focus?.paragraphs.length ? focus.paragraphs : CLINICAL_FOCUS;
+  const speakingItems = speaking?.paragraphs.length ? speaking.paragraphs : SPEAKING;
+  const mediaItems = media?.paragraphs.length ? media.paragraphs : MEDIA;
+  const skillItems = skills?.paragraphs.length ? skills.paragraphs : KEY_SKILLS;
+  const credentialItems = credentials?.paragraphs.length ? credentials.paragraphs : CREDENTIALS;
   const headerBlock = centerHeadings
     ? "mx-auto max-w-3xl text-center"
     : "max-w-3xl";
@@ -470,15 +494,15 @@ export default function DrSantucciProfile({
                 amberEducation ? "text-ink/70" : "text-amber"
               }`}
             >
-              Education
+              {education?.eyebrow || "Education"}
             </p>
             <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-              From Georgetown to the exam room.
+              {education?.heading || "From Georgetown to the exam room."}
             </h2>
           </Reveal>
 
           <div className="mt-14 grid gap-8 sm:grid-cols-2">
-            {EDUCATION.map((item, i) => (
+            {educationRows.map((item, i) => (
               <Reveal
                 key={item.title}
                 delay={100 + i * 90}
@@ -615,19 +639,18 @@ export default function DrSantucciProfile({
         <div className="relative mx-auto max-w-6xl px-6 lg:px-10">
           <Reveal className="max-w-3xl">
             <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b">
-              Professional Experience
+              {experience?.eyebrow || "Professional Experience"}
             </p>
             <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-paper sm:text-5xl">
-              Founder & Clinical Director
+              {experience?.heading || "Founder & Clinical Director"}
             </h2>
             <p className="mt-4 font-mono font-medium text-[13px] uppercase tracking-[0.16em] text-paper/70">
-              NeuroIntegrative Care of Los Gatos, California (Est. 1996 —{" "}
-              {YEARS_IN_PRACTICE} Years)
+              {experience?.body || `NeuroIntegrative Care of Los Gatos, California (Est. 1996 — ${YEARS_IN_PRACTICE} Years)`}
             </p>
           </Reveal>
 
           <ul className="mt-12 space-y-6">
-            {EXPERIENCE_BULLETS.map((item, i) => (
+            {experienceBullets.map((item, i) => (
               <Reveal
                 key={item}
                 as="li"
@@ -651,14 +674,14 @@ export default function DrSantucciProfile({
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <Reveal className="max-w-3xl">
             <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-              Clinical Focus Areas
+              {focus?.eyebrow || "Clinical Focus Areas"}
             </p>
             <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-              Where his cases concentrate.
+              {focus?.heading || "Where his cases concentrate."}
             </h2>
           </Reveal>
           <ul className="mt-12 flex flex-wrap gap-3">
-            {CLINICAL_FOCUS.map((area, i) => (
+            {focusAreas.map((area, i) => (
               <Reveal
                 key={area}
                 as="li"
@@ -726,7 +749,7 @@ export default function DrSantucciProfile({
           </Reveal>
 
           <ul className="mt-14 grid gap-4 border-t border-rule pt-14 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-5">
-            {CREDENTIALS.map((cred, i) => (
+            {credentialItems.map((cred, i) => (
               <Reveal
                 key={cred}
                 as="li"
@@ -787,13 +810,13 @@ export default function DrSantucciProfile({
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
               <Reveal offset={20}>
                 <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-                  Speaking Engagements
+                  {speaking?.eyebrow || "Speaking Engagements"}
                 </p>
                 <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
-                  Where he&apos;s presented.
+                  {speaking?.heading || "Where he's presented."}
                 </h2>
                 <ul className="mt-8 space-y-5">
-                  {SPEAKING.map((item) => (
+                  {speakingItems.map((item) => (
                     <li
                       key={item}
                       className="border-l border-amber/50 pl-4 text-[15px] leading-relaxed text-ink"
@@ -805,13 +828,13 @@ export default function DrSantucciProfile({
               </Reveal>
               <Reveal offset={20} delay={140}>
                 <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-                  Outreach Media
+                  {media?.eyebrow || "Outreach Media"}
                 </p>
                 <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
-                  Community reach-out authored by Dr. Santucci.
+                  {media?.heading || "Community reach-out authored by Dr. Santucci."}
                 </h2>
                 <ul className="mt-8 space-y-5">
-                  {MEDIA.map((item) => (
+                  {mediaItems.map((item) => (
                     <li
                       key={item}
                       className="border-l border-amber/50 pl-4 text-[15px] leading-relaxed text-ink"
@@ -832,13 +855,13 @@ export default function DrSantucciProfile({
           <div className="mx-auto max-w-6xl px-6 lg:px-10">
             <Reveal className="max-w-3xl">
               <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b">
-                Key Skills
+                {skills?.eyebrow || "Key Skills"}
               </p>
             </Reveal>
             <ul
               className={`mt-10 flex flex-wrap gap-3 ${centerKeySkills ? "justify-center" : ""}`}
             >
-              {KEY_SKILLS.map((skill, i) => (
+              {skillItems.map((skill, i) => (
                 <Reveal
                   key={skill}
                   as="li"
@@ -860,7 +883,7 @@ export default function DrSantucciProfile({
           <div className="relative mx-auto max-w-3xl px-6 text-center lg:px-10">
             <Reveal>
               <h2 className="font-serif text-3xl leading-[1.2] tracking-tight text-ink sm:text-4xl lg:text-5xl">
-                Ready to have your case seen this way?
+                {cta?.heading || "Ready to have your case seen this way?"}
               </h2>
             </Reveal>
             <Reveal delay={140} className="mt-10 flex justify-center">

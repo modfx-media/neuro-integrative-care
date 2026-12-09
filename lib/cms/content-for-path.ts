@@ -2,6 +2,7 @@ import { blogPosts, findBlogPost } from "@/content/blog";
 import { findConditionArticle } from "@/content/conditionArticles";
 import { conditions } from "@/content/conditions";
 import { homeDefaults } from "@/content/defaults/home";
+import { marketingByPath } from "@/content/defaults/marketing";
 import { cityLocations, findCityLocation } from "@/content/locations";
 import { buildCityConditionCopy } from "@/content/pseo/cityConditionCopy";
 import { buildCityServiceCopy } from "@/content/pseo/cityServiceCopy";
@@ -38,6 +39,11 @@ function subCondition(parentSlug: string, subSlug: string) {
 export function contentForPath(path: string): ContentRecord | null {
   if (path === "/") {
     return { collection: "pages", template: "home", slot: "home", content: homeDefaults };
+  }
+
+  const marketing = marketingByPath[path];
+  if (marketing) {
+    return { collection: "pages", template: marketing.template, slot: "sheet", content: marketing.content };
   }
 
   const blog = path.match(/^\/blog\/([^/]+)$/);

@@ -36,6 +36,8 @@ import { SITE_URL } from "@/lib/site";
 import { getDisplayedGoogleReviews } from "@/lib/google-reviews";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { storiesPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 
 
@@ -172,6 +174,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ResultsPage() {
   const { reviews: fiveStarGoogleReviews, meta } =
     await getDisplayedGoogleReviews();
+  const copy = await getPageContent("/results", storiesPage, "sheet");
+  const videos = copy.sections.find((section) => section.key === "videos");
+  const cases = copy.sections.find((section) => section.key === "cases");
+  const measures = copy.sections.find((section) => section.key === "measures");
+  const words = copy.sections.find((section) => section.key === "words");
+  const close = copy.sections.find((section) => section.key === "close");
 
   return (
     <CMSRoute path={"/results"}>
@@ -198,11 +206,11 @@ export default async function ResultsPage() {
             offset={12}
             className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b"
           >
-            Patient Stories
+            {copy.eyebrow}
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-              Eight investigations. Eight answers.
+              {copy.heading}
             </h1>
           </Reveal>
           <Reveal
@@ -211,8 +219,7 @@ export default async function ResultsPage() {
             offset={16}
             className="mt-8 max-w-3xl font-serif text-[1.35rem] leading-[1.4] text-paper/80 sm:text-[1.55rem] lg:text-[1.75rem]"
           >
-            The workup that finally named the driver, and what changed after
-            it did.
+            {copy.body}
           </Reveal>
           <Reveal delay={550} offset={16} className="mt-10 flex">
             <BrainAssessmentButton />
@@ -225,10 +232,10 @@ export default async function ResultsPage() {
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <Reveal className="max-w-3xl">
             <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-              In Their Own Words
+              {videos?.eyebrow}
             </p>
             <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-              Watch patients describe what changed.
+              {videos?.heading}
             </h2>
           </Reveal>
 
@@ -247,10 +254,10 @@ export default async function ResultsPage() {
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <Reveal className="max-w-3xl">
             <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-              The Cases
+              {cases?.eyebrow}
             </p>
             <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-              Eight patients. Eight investigations.
+              {cases?.heading}
             </h2>
           </Reveal>
 
@@ -365,10 +372,10 @@ export default async function ResultsPage() {
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <Reveal className="max-w-3xl">
             <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b">
-              Measured Outcomes
+              {measures?.eyebrow}
             </p>
             <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-paper sm:text-5xl">
-              Objective numbers, plainly stated.
+              {measures?.heading}
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/75">
               Strength, range-of-motion, and brain-mapping measurements from
@@ -436,10 +443,10 @@ export default async function ResultsPage() {
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <Reveal className="max-w-3xl">
             <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-              In Their Words
+              {words?.eyebrow}
             </p>
             <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-              What patients are saying.
+              {words?.heading}
             </h2>
           </Reveal>
 
@@ -514,7 +521,7 @@ export default async function ResultsPage() {
                   rel="noopener noreferrer"
                   className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-amber transition hover:text-ink"
                 >
-                  View all Google reviews
+                  {words?.ctaLabel}
                 </a>
               </p>
             </>
@@ -531,7 +538,7 @@ export default async function ResultsPage() {
         <div className="mx-auto max-w-5xl px-6 text-center lg:px-10">
           <Reveal>
             <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-              Disclosure
+              {close?.eyebrow}
             </p>
             <p className="mt-4 font-serif text-[1.25rem] leading-relaxed text-ink lg:text-[1.4rem]">
               {STANDARD_DISCLAIMER}
@@ -553,7 +560,7 @@ export default async function ResultsPage() {
         <div className="relative mx-auto max-w-3xl px-6 text-center lg:px-10">
           <Reveal>
             <h2 className="font-serif text-3xl leading-[1.2] tracking-tight text-paper sm:text-4xl lg:text-5xl">
-              Your investigation starts the same way each of these did.
+              {close?.heading}
             </h2>
           </Reveal>
           <Reveal delay={140} className="mt-10 flex justify-center">

@@ -16,6 +16,8 @@ import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { techPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 export const revalidate = 300;
 
@@ -35,32 +37,7 @@ interface TechnologyItem {
   href?: string;
 }
 
-const TECHNOLOGY_ITEMS: TechnologyItem[] = [
-  {
-    name: "Violet Laser Therapy",
-    kicker: "Photobiomodulation",
-    icon: Zap,
-    href: "/tools/violet-laser",
-  },
-  {
-    name: "qEEG & Neurofeedback",
-    kicker: "qEEG-Guided Training",
-    icon: Brain,
-    href: "/tools/neurofeedback",
-  },
-  { name: "Miracle Wave", kicker: "In-Clinic Technology", icon: Waves },
-  {
-    name: "Neogen Neuropathy Treatment",
-    kicker: "In-Clinic Technology",
-    icon: Activity,
-  },
-  { name: "Pulse PEMF", kicker: "In-Clinic Technology", icon: Radio },
-  {
-    name: "Thermal Photography",
-    kicker: "In-Clinic Technology",
-    icon: Thermometer,
-  },
-];
+const TECHNOLOGY_ICONS: LucideIcon[] = [Zap, Brain, Waves, Activity, Radio, Thermometer];
 
 const metadataFallback: Metadata = {
   title: "Technology",
@@ -97,7 +74,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/technology", metadataFallback);
 }
 
-export default function TechnologyPage() {
+export default async function TechnologyPage() {
+  const copy = await getPageContent("/technology", techPage, "sheet");
+  const technologyItems = copy.items.map((item, index) => ({
+    name: item.title,
+    kicker: item.kicker,
+    href: item.href || undefined,
+    icon: TECHNOLOGY_ICONS[index] ?? Zap,
+  }));
   return (
     <CMSRoute path={"/technology"}>
     <>
@@ -131,11 +115,11 @@ export default function TechnologyPage() {
             offset={12}
             className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber"
           >
-            Our Technology
+            {copy.eyebrow}
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-              Non-invasive. Drug-free.
+              {copy.heading}
             </h1>
           </Reveal>
           <Reveal
@@ -144,8 +128,7 @@ export default function TechnologyPage() {
             offset={16}
             className="mt-8 max-w-2xl font-serif text-[1.35rem] leading-[1.4] text-paper/80 sm:text-[1.55rem]"
           >
-            The instruments behind the investigation, used together and
-            matched to what your workup actually surfaces.
+            {copy.body}
           </Reveal>
           <Reveal delay={550} offset={16} className="mt-10 flex">
             <BrainAssessmentButton />
@@ -157,7 +140,7 @@ export default function TechnologyPage() {
       <section className="bg-paper py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {TECHNOLOGY_ITEMS.map((item, i) => {
+            {technologyItems.map((item, i) => {
               const Icon = item.icon;
               const cardClassName = `group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-rule/60 bg-paper-2 p-7 transition-all duration-500 ease-out ${
                 item.href
@@ -191,7 +174,7 @@ export default function TechnologyPage() {
                   <div className="relative mt-8 flex items-center gap-2 border-t border-amber/25 pt-5 font-mono font-semibold text-[12px] uppercase tracking-[0.18em] text-amber-b transition-colors group-hover:text-amber">
                     {item.href ? (
                       <>
-                        Explore
+                        {copy.linkLabel || "Explore"}
                         <ArrowUpRight
                           aria-hidden="true"
                           size={16}
@@ -199,7 +182,7 @@ export default function TechnologyPage() {
                         />
                       </>
                     ) : (
-                      <span className="text-muted">Part of your care plan</span>
+                      <span className="text-muted">{copy.secondaryLabel || "Part of your care plan"}</span>
                     )}
                   </div>
                 </>
@@ -225,7 +208,7 @@ export default function TechnologyPage() {
           </ul>
 
           <Reveal
-            delay={100 + TECHNOLOGY_ITEMS.length * 80}
+            delay={100 + technologyItems.length * 80}
             className="mt-16 flex justify-center"
           >
             <BrainAssessmentButton />
