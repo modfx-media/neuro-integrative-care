@@ -20,9 +20,23 @@ export default async function CMSRoute({
 
   if (!routed) return children;
 
+  const preview = draft.isEnabled ? <LivePreviewListener /> : null;
+
+  // Designed pages keep their UI. Import stubs (title + one line of copy)
+  // used to replace the whole homepage when published. CMS-only routes still
+  // use `standalone` so Payload posts with no coded page can render.
+  if (!standalone) {
+    return (
+      <>
+        {preview}
+        {children}
+      </>
+    );
+  }
+
   return (
     <>
-      {draft.isEnabled ? <LivePreviewListener /> : null}
+      {preview}
       <RenderRoutedContent doc={routed.doc} standalone={standalone} />
     </>
   );

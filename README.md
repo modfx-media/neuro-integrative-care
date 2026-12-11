@@ -35,7 +35,7 @@ Import never bulk-publishes. Pass `--publish` and the script exits.
 
 - `app/(site)` — designed marketing UI + `/next/preview`
 - `app/(payload)` — Payload `/admin` + `/api`
-- `CMSRoute` — published CMS doc overlays designed children; drafts stay private
+- `CMSRoute` — designed pages always keep their coded UI; CMS layout only renders on `standalone` (CMS-only) routes. Drafts stay private. Metadata can still come from CMS via `withCMSMetadata`.
 - `withCMS` — database failures fall back to designed UI (public site never 500s solely because CMS is down)
 
 See `installation-script.md` for the agency Install checklist and invariants.
