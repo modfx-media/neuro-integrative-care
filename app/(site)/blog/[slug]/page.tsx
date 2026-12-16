@@ -132,14 +132,6 @@ export default async function BlogPostPage({ params }: PageProps) {
               {post.title}
             </h1>
           </Reveal>
-          <Reveal
-            as="p"
-            delay={340}
-            offset={12}
-            className="mt-6 font-mono font-medium text-[12px] uppercase tracking-[0.16em] text-paper/60"
-          >
-            <time dateTime={post.date}>{post.displayDate}</time>
-          </Reveal>
           <Reveal delay={450} offset={16} className="mt-8 flex">
             <BrainAssessmentButton />
           </Reveal>
