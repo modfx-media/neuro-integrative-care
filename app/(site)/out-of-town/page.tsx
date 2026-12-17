@@ -9,6 +9,8 @@ import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 
 
+
+export const revalidate = 300;
 const PAGE_URL = `${SITE_URL}/out-of-town`;
 
 const FRAMING_LABELS = ["Continuity", "Access", "Oversight"] as const;

@@ -13,18 +13,15 @@ export default async function CMSRoute({
   children: ReactNode;
   standalone?: boolean;
 }) {
-  const [routed, draft] = await Promise.all([
-    queryRoutedContentByPath(path),
-    draftMode(),
-  ]);
-
-  if (!routed) return children;
-
+  const draft = await draftMode();
   const preview = draft.isEnabled ? <LivePreviewListener /> : null;
 
-  // Designed pages keep their UI. Import stubs (title + one line of copy)
-  // used to replace the whole homepage when published. CMS-only routes still
-  // use `standalone` so Payload posts with no coded page can render.
+  // Designed pages always keep their component. A published Payload document
+  // must not swap that markup for the generic block renderer. Generic blocks
+  // are only for routes that have no designed component (standalone CMS posts).
+  // Import stubs (title + one line of copy) used to replace the whole homepage
+  // when published; CMS-only routes still use `standalone` so Payload posts
+  // with no coded page can render.
   if (!standalone) {
     return (
       <>
@@ -33,6 +30,9 @@ export default async function CMSRoute({
       </>
     );
   }
+
+  const routed = await queryRoutedContentByPath(path);
+  if (!routed) return children;
 
   return (
     <>

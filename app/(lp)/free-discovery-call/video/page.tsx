@@ -5,6 +5,8 @@ import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import { LP_VIDEO_PATH } from "@/lib/ghl-form";
 
+
+export const revalidate = 300;
 // Second step in the free-discovery-call funnel: watch the Detox Detective
 // video before picking a time on thank-you. Noindexed like the rest of the
 // funnel — this page is not meant to rank on its own.

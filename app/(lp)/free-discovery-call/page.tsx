@@ -13,6 +13,8 @@ import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 
 
+
+export const revalidate = 300;
 // Patient-focused stat bar for the funnel hero — swaps the homepage's
 // career-history stats (Silicon Valley, colleges) for what a prospective
 // patient cares about. Only reuses claims already verified elsewhere on the

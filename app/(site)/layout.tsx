@@ -5,6 +5,8 @@ import OrganizationJsonLd from "@/components/OrganizationJsonLd";
 import DocumentShell, { siteMetadata } from "@/components/cms/DocumentShell";
 import { getFooterQuickLinks, getHeaderNavItems } from "@/lib/cms/query";
 
+
+export const revalidate = 300;
 export const metadata = siteMetadata;
 
 export default async function SiteLayout({

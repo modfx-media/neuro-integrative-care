@@ -1,5 +1,6 @@
 import type { GlobalConfig } from "payload";
 import { authenticated } from "../collections/access";
+import { revalidateGlobal } from "../collections/revalidate";
 
 const navItemFields = [
   { name: "label", type: "text" as const },
@@ -19,6 +20,9 @@ export const Header: GlobalConfig = {
       fields: navItemFields,
     },
   ],
+  hooks: {
+    afterChange: [revalidateGlobal],
+  },
 };
 
 export const Footer: GlobalConfig = {
@@ -42,6 +46,9 @@ export const Footer: GlobalConfig = {
       type: "text",
     },
   ],
+  hooks: {
+    afterChange: [revalidateGlobal],
+  },
 };
 
 export const SiteSettings: GlobalConfig = {
@@ -65,4 +72,7 @@ export const SiteSettings: GlobalConfig = {
       type: "textarea",
     },
   ],
+  hooks: {
+    afterChange: [revalidateGlobal],
+  },
 };

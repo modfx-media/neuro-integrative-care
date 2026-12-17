@@ -4,6 +4,7 @@ import config from "@payload-config";
 import { cmsConfigured, withCMS } from "@/lib/cms/safe";
 import { normalizePath } from "@/lib/cms/path";
 import { withFeaturedImageQueryFallback } from "@/lib/cms/post-query";
+import { publicCollectionQuery, selectPublicDoc } from "@/lib/cms/public-read";
 
 export type RoutedContent = {
   collection: "pages" | "posts";
@@ -39,19 +40,18 @@ export async function queryRoutedContentByPath(
     const payload = await getPayload({ config });
     const draft = await draftMode();
     const isDraft = draft.isEnabled;
-    const common = {
-      limit: 1,
-      depth: 2,
-      draft: isDraft,
-      overrideAccess: isDraft,
-    } as const;
+    const find = publicCollectionQuery(isDraft, { path: { equals: normalized } });
 
     const pages = await payload.find({
       collection: "pages",
-      where: { path: { equals: normalized } },
-      ...common,
+      limit: 1,
+      depth: 2,
+      ...find,
     });
-    const page = pages.docs[0];
+    const page = selectPublicDoc(pages.docs[0], {
+      draftMode: isDraft,
+      requiresStatus: true,
+    });
     if (page) {
       return { collection: "pages", doc: page as RoutedContent["doc"] };
     }
@@ -61,15 +61,16 @@ export async function queryRoutedContentByPath(
     const posts = await withFeaturedImageQueryFallback((query) =>
       payload.find({
         collection: "posts",
-        where: { path: { equals: normalized } },
-        limit: common.limit,
-        draft: common.draft,
-        overrideAccess: common.overrideAccess,
+        limit: 1,
+        ...find,
         depth: query.depth,
         ...(query.select ? { select: query.select } : {}),
       }),
     );
-    const post = posts.docs[0];
+    const post = selectPublicDoc(posts.docs[0], {
+      draftMode: isDraft,
+      requiresStatus: true,
+    });
     if (post) {
       return { collection: "posts", doc: post as RoutedContent["doc"] };
     }
@@ -89,32 +90,26 @@ export async function querySitemapEntries(): Promise<SitemapDoc[]> {
   if (!cmsConfigured()) return [];
   return withCMS(async () => {
     const payload = await getPayload({ config });
+    const find = publicCollectionQuery(false, { path: { exists: true } });
     const [pages, posts] = await Promise.all([
       payload.find({
         collection: "pages",
         limit: 10000,
         depth: 0,
-        where: {
-          and: [
-            { _status: { equals: "published" } },
-            { path: { exists: true } },
-          ],
-        },
+        ...find,
       }),
       payload.find({
         collection: "posts",
         limit: 10000,
         depth: 0,
-        where: {
-          and: [
-            { _status: { equals: "published" } },
-            { path: { exists: true } },
-          ],
-        },
+        ...find,
       }),
     ]);
 
     return [...pages.docs, ...posts.docs]
+      .filter((doc) =>
+        selectPublicDoc(doc, { draftMode: false, requiresStatus: true }),
+      )
       .filter((doc) => {
         const meta = doc.meta as
           | { noIndex?: boolean; excludeFromSitemap?: boolean }
@@ -131,13 +126,25 @@ export async function querySitemapEntries(): Promise<SitemapDoc[]> {
   }, []);
 }
 
+async function readPublicGlobal(slug: "header" | "footer" | "site-settings") {
+  const payload = await getPayload({ config });
+  const draft = await draftMode();
+  const isDraft = draft.isEnabled;
+  const doc = await payload.findGlobal({
+    slug,
+    depth: 0,
+    draft: isDraft,
+    overrideAccess: isDraft,
+  });
+  return selectPublicDoc(doc, { draftMode: isDraft, requiresStatus: false });
+}
+
 export async function getHeaderNavItems() {
   if (!cmsConfigured()) return [] as { label: string; href: string }[];
   return withCMS(async () => {
-    const payload = await getPayload({ config });
-    const header = await payload.findGlobal({ slug: "header" });
-    const items = (header as { navItems?: { label?: string; href?: string }[] })
-      .navItems;
+    const header = await readPublicGlobal("header");
+    const items = (header as { navItems?: { label?: string; href?: string }[] } | null)
+      ?.navItems;
     return (items ?? []).filter(
       (item): item is { label: string; href: string } =>
         Boolean(item.label && item.href),
@@ -148,11 +155,10 @@ export async function getHeaderNavItems() {
 export async function getFooterQuickLinks() {
   if (!cmsConfigured()) return [] as { label: string; href: string }[];
   return withCMS(async () => {
-    const payload = await getPayload({ config });
-    const footer = await payload.findGlobal({ slug: "footer" });
+    const footer = await readPublicGlobal("footer");
     const items = (
-      footer as { quickLinks?: { label?: string; href?: string }[] }
-    ).quickLinks;
+      footer as { quickLinks?: { label?: string; href?: string }[] } | null
+    )?.quickLinks;
     return (items ?? []).filter(
       (item): item is { label: string; href: string } =>
         Boolean(item.label && item.href),

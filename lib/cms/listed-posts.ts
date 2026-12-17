@@ -2,6 +2,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import { cmsImage } from "@/lib/cms/featured-image";
 import { withFeaturedImageQueryFallback } from "@/lib/cms/post-query";
+import { publicCollectionQuery, selectPublicDoc } from "@/lib/cms/public-read";
 import { cmsConfigured, withCMS } from "@/lib/cms/safe";
 import { contentImageAlt } from "@/lib/seo";
 
@@ -29,16 +30,18 @@ async function findPublishedDocs(
   for (;;) {
     const res = await payload.find({
       collection: "posts",
-      draft: false,
-      overrideAccess: false,
       depth,
       limit: 100,
       page,
       sort: "-publishedOn",
-      where: { _status: { equals: "published" } },
+      ...publicCollectionQuery(false),
       ...(select ? { select } : {}),
     });
-    docs.push(...res.docs);
+    docs.push(
+      ...res.docs.filter((doc) =>
+        selectPublicDoc(doc, { draftMode: false, requiresStatus: true }),
+      ),
+    );
     if (!res.hasNextPage || page >= 50) break;
     page += 1;
   }

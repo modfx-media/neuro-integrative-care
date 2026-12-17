@@ -3,6 +3,7 @@ import { authenticated, authenticatedOrPublished } from "./access";
 import { layoutBlocks } from "./blocks";
 import { normalizePathHook, uniqueEmptyToNull } from "./hooks";
 import { previewFromPath } from "@/lib/cms/preview";
+import { revalidatePage, revalidatePageDelete } from "./revalidate";
 
 export const Pages: CollectionConfig = {
   slug: "pages",
@@ -79,6 +80,10 @@ export const Pages: CollectionConfig = {
       admin: { initCollapsed: true },
     },
   ],
+  hooks: {
+    afterChange: [revalidatePage],
+    afterDelete: [revalidatePageDelete],
+  },
   versions: {
     drafts: {
       schedulePublish: true,
