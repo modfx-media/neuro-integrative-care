@@ -3,8 +3,13 @@
 import { motion } from "framer-motion";
 import Reveal from "@/components/Reveal";
 import BrainAssessmentButton from "@/components/BrainAssessmentButton";
+import { homeDefaults, type HomeContent } from "@/content/defaults/home";
 
-export default function FinalCTA() {
+export default function FinalCTA({
+  copy = homeDefaults.finalCta,
+}: {
+  copy?: HomeContent["finalCta"];
+} = {}) {
   return (
     <section className="relative overflow-hidden bg-ink py-28 text-paper lg:py-40">
       <motion.div
@@ -21,10 +26,10 @@ export default function FinalCTA() {
       <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-10">
         <Reveal>
           <h2 className="font-serif text-4xl leading-[1.15] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-            If everything else has failed,
+            {copy.line1}
             <br />
             <span className="text-amber-b">
-              that&apos;s exactly where we begin.
+              {copy.line2}
             </span>
           </h2>
         </Reveal>

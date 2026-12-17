@@ -11,6 +11,8 @@ import WhyChooseUs from "@/components/home/WhyChooseUs";
 import Reveal from "@/components/Reveal";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { offerPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 
 
@@ -19,11 +21,6 @@ export const revalidate = 300;
 // career-history stats (Silicon Valley, colleges) for what a prospective
 // patient cares about. Only reuses claims already verified elsewhere on the
 // site (5-star Google rating, 30+ years founded 1996, drug-free care).
-const PATIENT_STATS = [
-  { value: "5★", label: "Google Reviews" },
-  { value: "30+", label: "Years Treating Patients" },
-  { value: "1:1", label: "Doctor-Led Care" },
-] as const;
 
 // Campaign landing page for the free brain assessment offer, assembled from
 // the site's own sections (hero, investigation process, bio, offer, 10-week
@@ -44,30 +41,32 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/free-discovery-call", metadataFallback);
 }
 
-export default function BrainAssessmentOfferPage() {
+export default async function BrainAssessmentOfferPage() {
+  const copy = await getPageContent("/free-discovery-call", offerPage, "sheet");
+  const signs = copy.sections.find((section) => section.key === "signs");
   return (
     <CMSRoute path={"/free-discovery-call"}>
     <>
       <HeroSection
-        eyebrow="Free Discovery Call · NeuroIntegrative Care of Los Gatos"
+        eyebrow={copy.eyebrow}
         heading={
           <>
             <Reveal as="span" delay={180} offset={28} className="block">
-              You&apos;re not imagining it.
+              {copy.heading}
             </Reveal>
             <Reveal as="span" delay={400} offset={28} className="block">
-              You&apos;ve just never been{" "}
-              <span className="italic text-amber-b">fully investigated</span>.
+              {copy.subheading}{" "}
+              <span className="italic text-amber-b">{copy.headingEmphasis}</span>.
             </Reveal>
           </>
         }
-        subtitle="Book a free discovery call to start a 30-year, root-cause investigation into the brain, metabolism, and nervous system. Drug-free. No obligation. Limited spots."
-        stats={PATIENT_STATS}
+        subtitle={copy.body}
+        stats={copy.items.map((stat) => ({ value: stat.title, label: stat.body }))}
         statsClassName="mx-auto max-w-2xl justify-items-center text-center"
         statsMobileColsClassName="grid-cols-3"
         showSecondaryLink={false}
       />
-      <WarningSignsSection />
+      <WarningSignsSection copy={signs} />
       <BrainAssessmentOfferSection />
       <AssessmentFlowSection />
       <DrSantucciProfile

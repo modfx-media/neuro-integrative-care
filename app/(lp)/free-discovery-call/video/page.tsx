@@ -4,6 +4,8 @@ import DetoxDetectiveVsl from "@/components/lp/DetoxDetectiveVsl";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import { LP_VIDEO_PATH } from "@/lib/ghl-form";
+import { offerVideoPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 
 export const revalidate = 300;
@@ -21,11 +23,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata(LP_VIDEO_PATH, metadataFallback);
 }
 
-export default function DetoxDetectiveVideoPage() {
+export default async function DetoxDetectiveVideoPage() {
+  const copy = await getPageContent(LP_VIDEO_PATH, offerVideoPage, "sheet");
   return (
     <CMSRoute path={LP_VIDEO_PATH}>
       <>
-        <DetoxDetectiveVsl />
+        <DetoxDetectiveVsl copy={copy} />
         <ThankYouLeadTracker />
       </>
     </CMSRoute>

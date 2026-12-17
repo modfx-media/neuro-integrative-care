@@ -50,6 +50,7 @@ export default function HeroSection({
   stats = STATS,
   statsClassName = "mx-auto max-w-2xl justify-items-center text-center sm:justify-items-start sm:text-left",
   statsMobileColsClassName,
+  secondaryLabel = "See how the investigation works",
 }: {
   showSecondaryLink?: boolean;
   eyebrow?: ReactNode;
@@ -58,6 +59,7 @@ export default function HeroSection({
   stats?: readonly { value: string; label: string }[];
   statsClassName?: string;
   statsMobileColsClassName?: string;
+  secondaryLabel?: ReactNode;
 }) {
   return (
     <section className="relative isolate overflow-hidden text-paper">
@@ -117,7 +119,7 @@ export default function HeroSection({
               href="#how-it-works"
               className="group inline-flex items-center gap-2 text-sm text-paper/80 transition-colors hover:text-amber-b"
             >
-              See how the investigation works
+              {secondaryLabel}
               <span
                 aria-hidden="true"
                 className="transition-transform group-hover:translate-x-1"

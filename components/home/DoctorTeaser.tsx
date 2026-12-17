@@ -4,13 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import Reveal from "@/components/Reveal";
-
-const CREDENTIALS = [
-  { value: "30", label: "Years in Practice" },
-  { value: "11", label: "Colleges Attended" },
-  { value: "10,000+", label: "Hours Advanced Training" },
-  { value: "500", label: "Doctors per Lecture" },
-] as const;
+import { homeDefaults, type HomeContent } from "@/content/defaults/home";
 
 const pillContainer: Variants = {
   hidden: {},
@@ -22,7 +16,11 @@ const pillItem: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
 };
 
-export default function DoctorTeaser() {
+export default function DoctorTeaser({
+  copy = homeDefaults.doctor,
+}: {
+  copy?: HomeContent["doctor"];
+} = {}) {
   return (
     <section className="bg-paper-2 py-24 lg:py-32">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
@@ -30,7 +28,7 @@ export default function DoctorTeaser() {
           <Reveal className="lg:col-span-4">
             <div className="flex items-center gap-4">
               <h2 className="font-mono text-[13px] font-medium uppercase tracking-[0.18em] text-amber">
-                The Doctor
+                {copy.eyebrow}
               </h2>
               <span
                 aria-hidden="true"
@@ -40,8 +38,8 @@ export default function DoctorTeaser() {
 
             <div className="relative mt-6 aspect-[4/5] overflow-hidden rounded-2xl border border-rule">
               <Image
-                src="/images/dr-santucci.webp"
-                alt="Dr. Thomas Santucci"
+                src={copy.imageSrc}
+                alt={copy.imageAlt}
                 fill
                 sizes="(min-width: 1024px) 33vw, 100vw"
                 className="object-cover object-top"
@@ -57,14 +55,9 @@ export default function DoctorTeaser() {
               &ldquo;
             </span>
             <p className="relative mt-[3.25rem] font-serif text-[1.55rem] leading-[1.4] text-ink sm:text-[1.8rem] lg:mt-[2.75rem] lg:text-[2.05rem]">
-              30 years. 11 colleges. 10,000+ hours of advanced training in
-              functional medicine, functional neurology, and regenerative
-              medicine. A published book, a second on the way, and a standing
-              invitation to lecture on Alzheimer&apos;s to rooms of 500
-              doctors. Dr. Thomas Santucci built this practice on one
-              promise:{" "}
+              {copy.quoteBefore}{" "}
               <span className="italic text-amber">
-                he doesn&apos;t diagnose anything he can&apos;t help.
+                {copy.quoteEmphasis}
               </span>
             </p>
 
@@ -74,7 +67,7 @@ export default function DoctorTeaser() {
               initial="hidden"
               animate="visible"
             >
-              {CREDENTIALS.map((item) => (
+              {copy.credentials.map((item) => (
                 <motion.div
                   key={item.label}
                   variants={pillItem}
@@ -91,10 +84,10 @@ export default function DoctorTeaser() {
             </motion.dl>
 
             <Link
-              href="/about/dr-thomas-santucci"
+              href={copy.linkHref}
               className="group mt-10 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-ink transition-colors hover:text-amber"
             >
-              Meet the doctor
+              {copy.linkLabel}
               <span
                 aria-hidden="true"
                 className="transition-transform group-hover:translate-x-1"

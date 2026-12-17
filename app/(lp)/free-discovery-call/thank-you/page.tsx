@@ -4,6 +4,8 @@ import ThankYouSection from "@/components/lp/ThankYouSection";
 import PatientReviewsSection from "@/components/lp/PatientReviewsSection";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { offerThanksPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 
 
@@ -21,11 +23,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/free-discovery-call/thank-you", metadataFallback);
 }
 
-export default function BrainAssessmentThankYouPage() {
+export default async function BrainAssessmentThankYouPage() {
+  const copy = await getPageContent("/free-discovery-call/thank-you", offerThanksPage, "sheet");
   return (
     <CMSRoute path={"/free-discovery-call/thank-you"}>
     <>
-      <ThankYouSection />
+      <ThankYouSection copy={copy} />
       <PatientReviewsSection />
       <ThankYouLeadTracker />
     </>

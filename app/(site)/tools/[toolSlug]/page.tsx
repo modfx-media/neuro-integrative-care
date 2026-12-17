@@ -12,6 +12,8 @@ import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { getPageContent } from "@/lib/cms/page-content";
+import { applyTool, toToolSlot } from "@/lib/cms/slots";
 
 
 
@@ -47,8 +49,12 @@ export async function generateMetadata({
 
 export default async function ToolPage({ params }: PageProps) {
   const { toolSlug } = await params;
-  const tool = tools.find((t) => t.slug === toolSlug);
-  if (!tool) notFound();
+  const foundTool = tools.find((t) => t.slug === toolSlug);
+  if (!foundTool) notFound();
+  const tool = applyTool(
+    foundTool,
+    await getPageContent(`/tools/${foundTool.slug}`, toToolSlot(foundTool), "tool"),
+  );
 
   const index = tools.findIndex((t) => t.slug === tool.slug);
   const otherTools = tools.filter((t) => t.slug !== tool.slug);

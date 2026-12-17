@@ -4,6 +4,7 @@ import { layoutBlocks } from "./blocks";
 import { blogPathFromSlug, uniqueEmptyToNull } from "./hooks";
 import { revalidatePost, revalidatePostDelete } from "./revalidate";
 import { previewFromPath } from "@/lib/cms/preview";
+import { postContentField } from "./contentFields";
 
 export const Posts: CollectionConfig = {
   slug: "posts",
@@ -92,6 +93,7 @@ export const Posts: CollectionConfig = {
       type: "date",
       admin: { position: "sidebar" },
     },
+    postContentField,
     {
       name: "layout",
       type: "blocks",

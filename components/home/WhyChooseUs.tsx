@@ -1,34 +1,12 @@
-import { Microscope, BrainCircuit, ShieldOff, MapPin } from "lucide-react";
+import { Microscope, BrainCircuit, ShieldOff, MapPin, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import BrainAssessmentButton from "@/components/BrainAssessmentButton";
+import { homeDefaults, type HomeContent } from "@/content/defaults/home";
+
+const ICONS: LucideIcon[] = [Microscope, BrainCircuit, ShieldOff, MapPin];
 
 // Differentiators only — restates language already used elsewhere on the
 // site (Hero stat bar, DoctorTeaser, compliance copy), no new claims.
-const ITEMS = [
-  {
-    icon: Microscope,
-    title: "Objective Testing",
-    description: "Backed by lab panels and brain mapping, not guesswork.",
-  },
-  {
-    icon: BrainCircuit,
-    title: "Root-Cause Investigation",
-    description:
-      "We find what's driving your symptoms, not just what's masking them.",
-  },
-  {
-    icon: ShieldOff,
-    title: "Drug-Free",
-    description: "Zero prescriptions. Technology and protocol-based care.",
-  },
-  {
-    icon: MapPin,
-    title: "In-Clinic or Virtual",
-    description:
-      "The same investigation, available locally in Los Gatos or nationwide.",
-  },
-] as const;
-
 // showCta lets landing pages add a booking button after the grid; off by
 // default so the homepage's usage is unchanged. centered does the same for the
 // section header and the four items, which landing pages center (and the
@@ -36,10 +14,12 @@ const ITEMS = [
 export default function WhyChooseUs({
   showCta = false,
   centered = false,
+  copy = homeDefaults.why,
 }: {
   showCta?: boolean;
   centered?: boolean;
-}) {
+  copy?: HomeContent["why"];
+} = {}) {
   return (
     <section className="bg-amber-soft py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -47,7 +27,7 @@ export default function WhyChooseUs({
           className={centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}
         >
           <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-            Why Choose Us
+            {copy.eyebrow}
           </p>
           <h2
             className={`mt-4 font-serif leading-tight tracking-tight text-ink ${
@@ -56,12 +36,14 @@ export default function WhyChooseUs({
                 : "text-4xl sm:text-5xl"
             }`}
           >
-            What makes the investigation different
+            {copy.heading}
           </h2>
         </Reveal>
 
         <ul className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {ITEMS.map((item, i) => (
+          {copy.items.map((item, i) => {
+            const Icon = ICONS[i] ?? Microscope;
+            return (
             <Reveal
               key={item.title}
               as="li"
@@ -74,16 +56,17 @@ export default function WhyChooseUs({
                   centered ? "mx-auto" : ""
                 }`}
               >
-                <item.icon size={26} strokeWidth={1.5} aria-hidden="true" />
+                <Icon size={26} strokeWidth={1.5} aria-hidden="true" />
               </div>
               <h3 className="mt-5 font-serif text-xl text-ink">
                 {item.title}
               </h3>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                {item.description}
+                {item.body}
               </p>
             </Reveal>
-          ))}
+            );
+          })}
         </ul>
 
         {showCta && (

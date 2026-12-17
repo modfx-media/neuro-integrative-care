@@ -21,6 +21,8 @@ import {
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { howPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 export const revalidate = 300;
 
@@ -190,7 +192,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/how-it-works", metadataFallback);
 }
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const copy = await getPageContent("/how-it-works", howPage, "sheet");
+  const philosophy = copy.sections.find((section) => section.key === "philosophy");
+  const toolkit = copy.sections.find((section) => section.key === "toolkit");
   return (
     <CMSRoute path={"/how-it-works"}>
     <>
@@ -218,11 +223,11 @@ export default function HowItWorksPage() {
             offset={12}
             className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b"
           >
-            Our Approach
+            {copy.eyebrow}
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-              Neurometabolic Rejuvenation.
+              {copy.heading}
             </h1>
           </Reveal>
           <Reveal
@@ -231,8 +236,7 @@ export default function HowItWorksPage() {
             offset={16}
             className="mt-8 max-w-3xl font-serif text-[1.35rem] leading-[1.4] text-muted sm:text-[1.55rem] lg:text-[1.75rem]"
           >
-            The brain and metabolism as one system, investigated with
-            objective testing, rebuilt with non-invasive, drug-free technology.
+            {copy.body}
           </Reveal>
           <Reveal delay={550} offset={16} className="mt-10 flex">
             <BrainAssessmentButton />
@@ -247,7 +251,7 @@ export default function HowItWorksPage() {
             <Reveal className="lg:col-span-3">
               <div className="flex items-center gap-4">
                 <p className="font-mono text-[13px] font-medium uppercase tracking-[0.18em] text-amber">
-                  Our Philosophy
+                  {philosophy?.eyebrow || "Our Philosophy"}
                 </p>
                 <span
                   aria-hidden="true"
@@ -263,18 +267,11 @@ export default function HowItWorksPage() {
                 &ldquo;
               </span>
               <p className="relative font-serif text-[1.5rem] leading-[1.4] text-ink sm:text-[1.75rem] lg:text-[2.05rem]">
-                Every neurological symptom, brain fog, imbalance, fatigue,
-                slow concussion recovery, an autoimmune flare, an
-                &ldquo;idiopathic&rdquo; diagnosis, has a{" "}
-                <span className="text-amber">metabolic engine</span> underneath
-                it. Neurons are the most energy-hungry cells in the body, so
-                when energy production, inflammation, detox, blood sugar, or
-                hormones break down, the brain and nervous system are the first
-                to show it. We treat the brain and the metabolism as{" "}
-                <span className="italic text-amber">one system</span>, and we
-                use advanced, non-invasive technology, not medication, to
-                find where that system broke down and to retrain, repair, and
-                rebuild it.
+                {philosophy?.paragraphs[0]}{" "}
+                <span className="text-amber">{philosophy?.paragraphs[1]}</span>{" "}
+                {philosophy?.paragraphs[2]}{" "}
+                <span className="italic text-amber">{philosophy?.paragraphs[3]}</span>
+                {philosophy?.paragraphs[4]}
               </p>
             </Reveal>
           </div>
@@ -286,29 +283,27 @@ export default function HowItWorksPage() {
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <Reveal className="max-w-3xl">
             <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-              The Investigation Toolkit
+              {toolkit?.eyebrow}
             </p>
             <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-              Five tools. Non-invasive. Drug-free.
+              {toolkit?.heading}
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              Advanced technology used together, matched to what the workup
-              actually surfaces, so structural repair and nervous-system
-              retraining progress at the same time.
+              {toolkit?.body}
             </p>
           </Reveal>
 
           <ul className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {tools.map((tool, i) => (
+            {(toolkit?.items.length ? toolkit.items : tools.map((tool) => ({ title: tool.name, kicker: tool.kicker, body: tool.description, href: `/tools/${tool.slug}`, label: "Explore" }))).map((tool, i) => (
               <Reveal
-                key={tool.slug}
+                key={tool.href || tool.title}
                 as="li"
                 delay={140 + i * 90}
                 offset={24}
                 className="h-full"
               >
                 <Link
-                  href={`/tools/${tool.slug}`}
+                  href={tool.href}
                   className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-rule/60 bg-paper-2 p-7 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-ink/20 hover:bg-white hover:shadow-[0_30px_60px_-40px_rgba(11,18,32,0.4)]"
                 >
                   <div>
@@ -316,14 +311,14 @@ export default function HowItWorksPage() {
                       {String(i + 1).padStart(2, "0")} · {tool.kicker}
                     </p>
                     <h3 className="mt-4 font-serif text-xl leading-tight text-ink lg:text-[1.4rem]">
-                      {tool.name}
+                      {tool.title}
                     </h3>
                     <p className="mt-3 text-[14px] leading-relaxed text-muted">
-                      {tool.description}
+                      {tool.body}
                     </p>
                   </div>
                   <span className="mt-8 inline-flex items-center gap-2 font-mono font-medium text-[12px] uppercase tracking-[0.18em] text-muted transition-colors group-hover:text-ink">
-                    Explore
+                    {tool.label || copy.linkLabel || "Explore"}
                     <span
                       aria-hidden="true"
                       className="transition-transform group-hover:translate-x-1"

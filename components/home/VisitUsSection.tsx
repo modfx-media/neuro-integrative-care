@@ -1,6 +1,7 @@
 import { MapPin, Phone, Clock, ArrowUpRight, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import MagneticDirectionsButton from "@/components/home/MagneticDirectionsButton";
+import { homeDefaults, type HomeContent } from "@/content/defaults/home";
 
 interface DetailItem {
   icon: LucideIcon;
@@ -8,24 +9,24 @@ interface DetailItem {
   href?: string;
 }
 
-const PHONE_DISPLAY = "(408) 871-8222";
 const PHONE_HREF = "tel:+14088718222";
 const MAP_QUERY = "20+S+Santa+Cruz+Ave,+Suite+101,+Los+Gatos,+CA+95030";
 const DIRECTIONS_HREF = `https://www.google.com/maps/dir/?api=1&destination=${MAP_QUERY}`;
 const MAPS_HREF = `https://www.google.com/maps?q=${MAP_QUERY}`;
 
-const DETAILS: DetailItem[] = [
-  {
-    icon: MapPin,
-    lines: ["20 S Santa Cruz Ave, Suite 101", "Los Gatos, CA 95030"],
-  },
-  { icon: Phone, lines: [PHONE_DISPLAY], href: PHONE_HREF },
-  { icon: Clock, lines: ["Tue & Thu", "9:30–3:00"] },
-];
-
-const HIGHLIGHTS = ["In-Person Visits", "Downtown Los Gatos", "By Appointment"] as const;
-
-export default function VisitUsSection() {
+export default function VisitUsSection({
+  copy = homeDefaults.visit,
+}: {
+  copy?: HomeContent["visit"];
+} = {}) {
+  const details: DetailItem[] = [
+    {
+      icon: MapPin,
+      lines: [copy.addressLine1, copy.addressLine2],
+    },
+    { icon: Phone, lines: [copy.phone], href: PHONE_HREF },
+    { icon: Clock, lines: [copy.hoursLine1, copy.hoursLine2] },
+  ];
   return (
     <section className="relative overflow-hidden bg-paper py-24 lg:py-32">
       <div
@@ -38,19 +39,17 @@ export default function VisitUsSection() {
           <Reveal className="flex flex-col lg:col-span-5">
             <div>
               <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-                Visit
+                {copy.eyebrow}
               </p>
               <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-                Come see us in Los Gatos.
+                {copy.heading}
               </h2>
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">
-                Our Los Gatos clinic is a quiet, unhurried space: no waiting
-                room chaos, no rushed ten-minute visits. Just focused time to
-                get to the bottom of what&apos;s going on.
+                {copy.body}
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2">
-                {HIGHLIGHTS.map((highlight) => (
+                {copy.highlights.map((highlight) => (
                   <span
                     key={highlight}
                     className="rounded-full border border-rule/60 bg-white px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted"
@@ -62,7 +61,7 @@ export default function VisitUsSection() {
 
               <address className="mt-8 overflow-hidden rounded-3xl border border-rule/60 bg-white/70 not-italic">
                 <div className="divide-y divide-rule/60">
-                  {DETAILS.map(({ icon: Icon, lines, href }) => {
+                  {details.map(({ icon: Icon, lines, href }) => {
                     const Row = href ? "a" : "div";
                     return (
                       <Row
@@ -93,7 +92,7 @@ export default function VisitUsSection() {
             <div className="group relative h-full overflow-hidden rounded-3xl border border-rule/60 shadow-[0_1px_2px_rgba(11,18,32,0.04)] transition-shadow duration-500 hover:shadow-[0_40px_80px_-40px_rgba(11,18,32,0.35)]">
               {/* TODO: swap in production Google Maps embed URL / API key. */}
               <iframe
-                title="Map to NeuroIntegrative Care of Los Gatos"
+                title={copy.mapTitle}
                 src={`https://www.google.com/maps?q=${MAP_QUERY}&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -105,7 +104,7 @@ export default function VisitUsSection() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-amber" />
                 </span>
-                Suite 101
+                {copy.mapBadge}
               </div>
 
               <a

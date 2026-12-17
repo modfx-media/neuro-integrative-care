@@ -1,57 +1,34 @@
 import { Users, ClipboardX, HeartHandshake, BatteryLow, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import BrainAssessmentButton from "@/components/BrainAssessmentButton";
+import { homeDefaults, type HomeContent } from "@/content/defaults/home";
 
-interface RecognitionCard {
-  label: string;
-  body: string;
-  Icon: LucideIcon;
-}
+const ICONS: LucideIcon[] = [Users, ClipboardX, HeartHandshake, BatteryLow];
 
-const CARDS: RecognitionCard[] = [
-  {
-    label: "The One Everyone Depends On",
-    body: "If you went down for a week, several other people's plans would fall apart, so you keep going, and your own health stays at the bottom of the list.",
-    Icon: Users,
-  },
-  {
-    label: 'Told Everything\u2019s "Normal"',
-    body: "Years of fatigue, fog, or gut trouble, and a folder of normal labs. You know something's wrong before any test confirms it.",
-    Icon: ClipboardX,
-  },
-  {
-    label: "Caring for Everyone but You",
-    body: "You track a parent's care and a child's schedule at once, remember everyone's medications, and can't recall your own last checkup.",
-    Icon: HeartHandshake,
-  },
-  {
-    label: "Still Performing, Running on Fumes",
-    body: "Still hitting the numbers on caffeine and willpower, while sleep, recovery, and mood quietly erode. The tank is closer to empty than you admit.",
-    Icon: BatteryLow,
-  },
-];
-
-export default function RecognitionSection() {
+export default function RecognitionSection({
+  copy = homeDefaults.recognition,
+}: {
+  copy?: HomeContent["recognition"];
+} = {}) {
   return (
     <section className="bg-paper py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal className="max-w-3xl">
           <p className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber">
-            Who This Is For
+            {copy.eyebrow}
           </p>
           <h2 className="mt-3 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-            You hold something together. And lately, you&apos;re the one
-            running on empty.
+            {copy.heading}
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-            Most of our patients aren&apos;t looking for themselves when they
-            arrive; they&apos;re the ones everyone else depends on. See if
-            this sounds familiar.
+            {copy.body}
           </p>
         </Reveal>
 
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:gap-6">
-          {CARDS.map((card, i) => (
+          {copy.cards.map((card, i) => {
+            const Icon = ICONS[i] ?? Users;
+            return (
             <Reveal
               key={card.label}
               as="li"
@@ -73,7 +50,7 @@ export default function RecognitionSection() {
                     aria-hidden="true"
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-amber/40 bg-amber-soft text-amber-b transition-all duration-500 group-hover:border-amber group-hover:bg-amber group-hover:text-ink"
                   >
-                    <card.Icon size={20} strokeWidth={1.5} />
+                    <Icon size={20} strokeWidth={1.5} />
                   </span>
                 </div>
 
@@ -87,14 +64,13 @@ export default function RecognitionSection() {
                 </div>
               </div>
             </Reveal>
-          ))}
+            );
+          })}
         </ul>
 
         <Reveal delay={560} offset={20} className="mt-16 text-center">
           <p className="mx-auto max-w-2xl font-serif text-[1.35rem] italic leading-relaxed text-ink lg:text-[1.55rem]">
-            Whichever one you are, you&apos;re not imagining it, and
-            you&apos;re not the problem. You&apos;ve just never been fully
-            investigated.
+            {copy.closing}
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <BrainAssessmentButton />

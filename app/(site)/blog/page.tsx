@@ -10,6 +10,8 @@ import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import { getCmsPublishedPosts } from "@/lib/cms/listed-posts";
+import { journalPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 
 
@@ -56,8 +58,23 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogPage() {
+  const copy = await getPageContent("/blog", journalPage, "sheet");
   const staticSlugs = new Set(blogPosts.map((p) => p.slug));
   const cmsOnly = (await getCmsPublishedPosts()).filter((p) => !staticSlugs.has(p.slug));
+  const staticCards = copy.items.map((item) => {
+    const slug = item.href.replace(/^\/blog\//, "");
+    const source = blogPosts.find((post) => post.slug === slug);
+    return {
+      slug,
+      title: item.title,
+      excerpt: item.body,
+      heroImage: item.src,
+      heroImageAlt: item.alt,
+      kicker: item.kicker,
+      date: source?.date ?? "",
+      displayDate: item.label,
+    };
+  });
   const cards = [
     ...cmsOnly.map((p) => ({
       slug: p.slug,
@@ -70,8 +87,8 @@ export default async function BlogPage() {
       displayDate: p.date
         ? new Date(p.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
         : "",
-    })),
-    ...blogPosts,
+      })),
+    ...staticCards,
   ];
   return (
     <CMSRoute path={"/blog"}>
@@ -98,13 +115,13 @@ export default async function BlogPage() {
             offset={12}
             className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b"
           >
-            Blog
+            {copy.eyebrow}
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-              Insights on joint pain,{" "}
+              {copy.heading}{" "}
               <span className="italic text-amber-b">
-                nerve health, and drug-free recovery.
+                {copy.headingEmphasis}
               </span>
             </h1>
           </Reveal>
@@ -114,8 +131,7 @@ export default async function BlogPage() {
             offset={16}
             className="mt-8 mx-auto max-w-2xl text-lg leading-relaxed text-paper/80"
           >
-            Articles from our team on what may be driving your symptoms, and
-            the nonsurgical options worth understanding first.
+            {copy.body}
           </Reveal>
           <Reveal delay={550} offset={16} className="mt-10 flex justify-center">
             <BrainAssessmentButton />

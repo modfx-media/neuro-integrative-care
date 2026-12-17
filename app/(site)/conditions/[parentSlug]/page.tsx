@@ -9,6 +9,8 @@ import SectorJsonLd from "@/components/conditions/SectorJsonLd";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { getPageContent } from "@/lib/cms/page-content";
+import { applySector, toSectorSlot } from "@/lib/cms/slots";
 
 
 
@@ -42,9 +44,20 @@ export async function generateMetadata({
 
 export default async function ConditionPage({ params }: PageProps) {
   const { parentSlug } = await params;
-  const condition = conditions.find((c) => c.slug === parentSlug);
-  const content = sectorPageContent[parentSlug];
-  if (!condition || !content) notFound();
+  const baseCondition = conditions.find((c) => c.slug === parentSlug);
+  const baseContent = sectorPageContent[parentSlug];
+  if (!baseCondition || !baseContent) notFound();
+  const applied = applySector(
+    baseCondition,
+    baseContent,
+    await getPageContent(
+      `/conditions/${parentSlug}`,
+      toSectorSlot(baseCondition, baseContent),
+      "sector",
+    ),
+  );
+  const condition = applied.condition;
+  const content = applied.sector;
 
   const patientStory = condition.patientStorySlug
     ? patientStories.find((s) => s.slug === condition.patientStorySlug)

@@ -23,6 +23,8 @@ import { SITE_URL } from "@/lib/site";
 import { jsonLdScript } from "@/lib/jsonLd";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { aboutPage } from "@/content/defaults/marketing";
+import { getPageContent } from "@/lib/cms/page-content";
 
 export const revalidate = 300;
 
@@ -180,7 +182,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/about/dr-thomas-santucci", metadataFallback);
 }
 
-export default function AboutDrThomasSantucciPage() {
+export default async function AboutDrThomasSantucciPage() {
+  const copy = await getPageContent("/about/dr-thomas-santucci", aboutPage, "sheet");
   return (
     <CMSRoute path={"/about/dr-thomas-santucci"}>
     <>
@@ -210,12 +213,12 @@ export default function AboutDrThomasSantucciPage() {
             offset={12}
             className="font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-amber-b"
           >
-            About Dr. Thomas Santucci
+            {copy.eyebrow}
           </Reveal>
           <Reveal as="span" delay={180} offset={28} className="mt-6 block">
             <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-              Thomas A. Santucci,{" "}
-              <span className="italic text-amber-b">DC, AFNI.</span>
+              {copy.heading}{" "}
+              <span className="italic text-amber-b">{copy.headingEmphasis}</span>
             </h1>
           </Reveal>
           <Reveal
@@ -224,8 +227,7 @@ export default function AboutDrThomasSantucciPage() {
             offset={16}
             className="mt-6 font-mono font-medium text-[13px] uppercase tracking-[0.18em] text-paper/70"
           >
-            Functional Neurology | Neurofeedback Specialist | Regenerative
-            Medicine Innovator
+            {copy.subheading}
           </Reveal>
           <Reveal
             as="p"
@@ -233,9 +235,7 @@ export default function AboutDrThomasSantucciPage() {
             offset={16}
             className="mt-8 max-w-3xl font-serif text-[1.35rem] leading-[1.4] text-paper/80 sm:text-[1.55rem] lg:text-[1.75rem]"
           >
-            Founder & Clinical Director, NeuroIntegrative Care of Los Gatos,
-            Los Gatos, California. {YEARS_IN_PRACTICE} Years Clinical
-            Excellence in Neurometabolic & Functional Medicine.
+            {copy.body}
           </Reveal>
           <Reveal delay={550} offset={16} className="mt-10 flex">
             <BrainAssessmentButton />
@@ -243,7 +243,7 @@ export default function AboutDrThomasSantucciPage() {
         </div>
       </section>
 
-      <DrSantucciProfile />
+      <DrSantucciProfile copy={copy} />
     </>
   
     </CMSRoute>);
