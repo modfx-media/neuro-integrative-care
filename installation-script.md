@@ -25,7 +25,7 @@ Agency-wide contract. Same architecture every client. Restyle to the current sit
 | Database | Postgres (Neon). Never SQLite |  
 | Adapter | \`@payloadcms/db-vercel-postgres\` with \`forceUseVercelPostgres\` for Neon hosts (5432 is often blocked; WebSockets use 443\) |  
 | Publishing | Import and new editorial work default to \*\*draft\*\*. Never \`--publish\` a bulk import over designed pages |  
-| Overlay | \`CMSRoute\` / query-first: published CMS doc wins; otherwise render hardcoded children |  
+| Overlay | \`CMSRoute\`: designed children always win. CMS layout renders only on \`standalone\` (CMS-only) routes. Never let import stubs replace coded pages |  
 | Failure | \`withCMS(fn, fallback)\` so a down database never 500s the public site |  
 | URLs | Keep every production path. \`path\` is unique, starts with \`/\`, no trailing slash, never \`null\`/\`undefined\` segments |  
 | Header/Footer | Keep the designed shell. Do not swap in an unstyled CMS header |  
@@ -131,10 +131,11 @@ export async function CMSRoute({ *path*, *children* }) {
     draftMode(),  
   \])  
   if (\!routed) return children  
+  if (\!standalone) return children  
   return (  
     \<\>  
       {draft.isEnabled && \<LivePreviewListener /\>}  
-      \<RenderRoutedContent *doc*\={routed.doc} /\>  
+      \<RenderRoutedContent *doc*\={routed.doc} standalone /\>  
     \</\>  
   )  
 }  
@@ -177,6 +178,6 @@ The \*\*public renderer\*\* switches per URL when that document is published. Un
 
 \- \`/admin\` create form for each collection saves without a blank crash  
 \- Live preview opens a real path, never \`/null\`  
-\- Designed homepage still renders when CMS home is draft  
-\- One published test page overlays CMS content on that URL only  
+\- Designed homepage still renders even if a CMS home record is published  
+\- CMS layout only renders on standalone (CMS-only) routes, e.g. a Payload blog post with no coded page  
 \- \`pnpm cms:validate-export\` (or equivalent) covers every sitemap path  
