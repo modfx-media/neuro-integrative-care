@@ -177,13 +177,7 @@ export default async function BlogPage() {
                     <p className="mt-4 flex-1 text-[15px] leading-relaxed text-muted">
                       {post.excerpt}
                     </p>
-                    <div className="mt-6 flex items-center justify-between border-t border-rule pt-5">
-                      <time
-                        dateTime={post.date}
-                        className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted"
-                      >
-                        {post.displayDate}
-                      </time>
+                    <div className="mt-6 flex items-center justify-end border-t border-rule pt-5">
                       <span
                         aria-hidden="true"
                         className="flex h-8 w-8 items-center justify-center rounded-full border border-amber/40 bg-amber-soft text-amber-b transition-all duration-500 group-hover:-rotate-45 group-hover:border-amber group-hover:bg-amber group-hover:text-ink"
