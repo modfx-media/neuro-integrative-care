@@ -2,6 +2,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import { cmsImage } from "@/lib/cms/featured-image";
 import { withFeaturedImageQueryFallback } from "@/lib/cms/post-query";
+import { cachedCmsRead } from "@/lib/cms/cache";
 import { cmsConfigured, withCMS } from "@/lib/cms/safe";
 import { contentImageAlt } from "@/lib/seo";
 
@@ -45,10 +46,9 @@ async function findPublishedDocs(
   return docs;
 }
 
-/** Published posts from Payload (card image = featuredImage, then the SEO meta image, then the default). Future calendar dates are hidden by the scheduled-publish guard. */
-export async function getCmsPublishedPosts(): Promise<CmsListedPost[]> {
-  if (!cmsConfigured()) return [];
-  return withCMS(async () => {
+const cachedPublishedPosts = cachedCmsRead(
+  "cms:published-posts",
+  async (): Promise<CmsListedPost[]> => {
     const payload = await getPayload({ config });
     // Same failure mode as the post page: selecting or populating featuredImage
     // must not drop the published list. depth 0 still selects the column, so the
@@ -84,5 +84,11 @@ export async function getCmsPublishedPosts(): Promise<CmsListedPost[]> {
         };
       })
       .filter((p) => p.slug && p.title);
-  }, [] as CmsListedPost[]);
+  },
+);
+
+/** Published posts from Payload (card image = featuredImage, then the SEO meta image, then the default). Future calendar dates are hidden by the scheduled-publish guard. */
+export async function getCmsPublishedPosts(): Promise<CmsListedPost[]> {
+  if (!cmsConfigured()) return [];
+  return withCMS(() => cachedPublishedPosts(), [] as CmsListedPost[]);
 }

@@ -2,6 +2,7 @@ import type { CollectionConfig } from "payload";
 import { authenticated, authenticatedOrPublished } from "./access";
 import { layoutBlocks } from "./blocks";
 import { normalizePathHook, uniqueEmptyToNull } from "./hooks";
+import { revalidateCmsPageChange, revalidateCmsPageDelete } from "./revalidateCms";
 import { previewFromPath } from "@/lib/cms/preview";
 
 export const Pages: CollectionConfig = {
@@ -79,6 +80,10 @@ export const Pages: CollectionConfig = {
       admin: { initCollapsed: true },
     },
   ],
+  hooks: {
+    afterChange: [revalidateCmsPageChange],
+    afterDelete: [revalidateCmsPageDelete],
+  },
   versions: {
     drafts: {
       schedulePublish: true,
