@@ -7,6 +7,8 @@ import { getFooterQuickLinks, getHeaderNavItems } from "@/lib/cms/query";
 
 export const metadata = siteMetadata;
 
+export const revalidate = 3600;
+
 export default async function SiteLayout({
   children,
 }: {

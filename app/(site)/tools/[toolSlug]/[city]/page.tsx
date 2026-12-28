@@ -62,6 +62,8 @@ export async function generateMetadata({
   });
 }
 
+export const revalidate = 3600;
+
 export default async function CityServicePage({ params }: PageProps) {
   const { toolSlug, city: citySlug } = await params;
   const found = findAll(toolSlug, citySlug);

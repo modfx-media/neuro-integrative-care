@@ -19,6 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata(LP_VIDEO_PATH, metadataFallback);
 }
 
+export const revalidate = 3600;
+
 export default function DetoxDetectiveVideoPage() {
   return (
     <CMSRoute path={LP_VIDEO_PATH}>

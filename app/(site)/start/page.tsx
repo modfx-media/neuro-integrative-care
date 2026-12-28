@@ -104,6 +104,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/start", metadataFallback);
 }
 
+export const revalidate = 3600;
+
 export default function StartPage() {
   return (
     <CMSRoute path={"/start"}>

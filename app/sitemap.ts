@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { querySitemapEntries } from "@/lib/cms/query";
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 function hardcodedSitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [

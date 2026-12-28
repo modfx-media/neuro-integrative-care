@@ -72,6 +72,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/programs", metadataFallback);
 }
 
+export const revalidate = 3600;
+
 export default function ProgramsPage() {
   const [frontDoor, virtual] = programs.entryPrograms;
 

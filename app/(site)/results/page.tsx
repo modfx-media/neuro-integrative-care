@@ -167,6 +167,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/results", metadataFallback);
 }
 
+export const revalidate = 3600;
+
 export default async function ResultsPage() {
   const { reviews: fiveStarGoogleReviews, meta } =
     await getDisplayedGoogleReviews();

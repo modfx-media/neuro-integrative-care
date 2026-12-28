@@ -152,6 +152,8 @@ function objectiveMeasuresFor(subSlug: string): ObjectiveMeasure[] | undefined {
   return undefined;
 }
 
+export const revalidate = 3600;
+
 export default async function SubConditionPage({ params }: PageProps) {
   const { parentSlug, subSlug } = await params;
 

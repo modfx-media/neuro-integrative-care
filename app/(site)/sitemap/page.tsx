@@ -15,7 +15,7 @@ import { withCMSMetadata } from "@/lib/cms/metadata";
 
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const PAGE_URL = `${SITE_URL}/sitemap`;
 
 const metadataFallback: Metadata = {

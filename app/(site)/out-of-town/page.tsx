@@ -64,6 +64,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/out-of-town", metadataFallback);
 }
 
+export const revalidate = 3600;
+
 export default function OutOfTownPage() {
   return (
     <CMSRoute path={"/out-of-town"}>
