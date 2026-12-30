@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { unstable_rethrow } from "next/navigation";
 import { queryRoutedContentByPath } from "@/lib/cms/query";
-import { markFallbackRenderUncached } from "@/lib/cms/safe";
 import { normalizePath } from "@/lib/cms/path";
 import {
   DEFAULT_OG_IMAGE,
@@ -42,15 +40,7 @@ export async function withCMSMetadata(
   path: string,
   fallback: Metadata,
 ): Promise<Metadata> {
-  let routed: Awaited<ReturnType<typeof queryRoutedContentByPath>> = null;
-  try {
-    routed = await queryRoutedContentByPath(path);
-  } catch (error) {
-    unstable_rethrow(error);
-    console.error("[cms]", error);
-    await markFallbackRenderUncached();
-    routed = null;
-  }
+  const routed = await queryRoutedContentByPath(path);
   const meta = routed?.doc.meta;
   const title = resolvePublishedTitle(
     meta?.title,

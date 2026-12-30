@@ -2,7 +2,7 @@ import { draftMode } from "next/headers";
 import { getPayload, type Where } from "payload";
 import config from "@payload-config";
 import { cachedCmsRead } from "@/lib/cms/cache";
-import { cmsConfigured, isNextProductionBuild, withCMS } from "@/lib/cms/safe";
+import { cmsConfigured, withCMS } from "@/lib/cms/safe";
 import { normalizePath } from "@/lib/cms/path";
 import { withFeaturedImageQueryFallback } from "@/lib/cms/post-query";
 
@@ -92,14 +92,11 @@ export async function queryRoutedContentByPath(
 
   // Draft reads are never cached. Reading draftMode outside the cache keeps
   // preview requests live while published readers hit the tagged cache.
-  // Lookup errors throw so a DB blip is not treated as "no document" (which
-  // would cache a 404 on CMS-only routes). Callers that have designed
-  // fallbacks catch and call connection() before rendering them.
   const draft = await draftMode();
   if (draft.isEnabled) {
-    return findRoutedContent(normalized, true);
+    return withCMS(() => findRoutedContent(normalized, true), null);
   }
-  return cachedRoutedContent(normalized);
+  return withCMS(() => cachedRoutedContent(normalized), null);
 }
 
 export type SitemapDoc = {
@@ -160,21 +157,8 @@ const cachedSitemapEntries = cachedCmsRead(
 );
 
 export async function querySitemapEntries(): Promise<SitemapDoc[]> {
-  if (!cmsConfigured()) {
-    if (isNextProductionBuild()) return [];
-    throw new Error("CMS is not configured");
-  }
-  try {
-    return await cachedSitemapEntries();
-  } catch (error) {
-    // A failed regeneration must throw so Next keeps the previous sitemap
-    // instead of caching a list missing CMS URLs or exclusion rules.
-    if (isNextProductionBuild()) {
-      console.error("[cms]", error);
-      return [];
-    }
-    throw error;
-  }
+  if (!cmsConfigured()) return [];
+  return withCMS(() => cachedSitemapEntries(), []);
 }
 
 type NavItem = { label: string; href: string };
