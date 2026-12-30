@@ -12,7 +12,7 @@ import { withCMSMetadata } from "@/lib/cms/metadata";
 
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 export const dynamicParams = true;
 
 function MissingPost(): never {

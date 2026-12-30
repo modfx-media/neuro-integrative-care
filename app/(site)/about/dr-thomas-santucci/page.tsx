@@ -178,6 +178,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/about/dr-thomas-santucci", metadataFallback);
 }
 
+export const revalidate = 3600;
+
 export default function AboutDrThomasSantucciPage() {
   return (
     <CMSRoute path={"/about/dr-thomas-santucci"}>

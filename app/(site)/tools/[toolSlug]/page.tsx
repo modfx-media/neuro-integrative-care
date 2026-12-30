@@ -43,6 +43,8 @@ export async function generateMetadata({
   });
 }
 
+export const revalidate = 3600;
+
 export default async function ToolPage({ params }: PageProps) {
   const { toolSlug } = await params;
   const tool = tools.find((t) => t.slug === toolSlug);

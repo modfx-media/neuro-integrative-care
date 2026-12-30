@@ -1,29 +1,32 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from "payload";
+import { CMS_CACHE_TAG } from "@/lib/cms/cache";
+import { affectsPublished } from "./revalidateCms";
 
 type StatusDoc = {
+  path?: string | null;
   slug?: string | null;
   _status?: "draft" | "published" | null;
 };
 
 async function revalidatePublishedPost(docs: Array<StatusDoc | undefined>) {
   const slugs = new Set<string>();
+  const paths = new Set<string>();
   for (const doc of docs) {
     if (doc?.slug) slugs.add(doc.slug);
+    if (doc?.path) paths.add(doc.path);
   }
 
   try {
+    revalidateTag(CMS_CACHE_TAG, "max");
     revalidatePath("/blog");
     revalidatePath("/blog/[slug]", "page");
     revalidatePath("/sitemap.xml");
     for (const slug of slugs) revalidatePath(`/blog/${slug}`);
+    for (const path of paths) revalidatePath(path);
   } catch (error) {
     console.error("[cms] blog revalidation failed", error);
   }
-}
-
-function affectsPublished(doc: StatusDoc | undefined, previousDoc: StatusDoc | undefined) {
-  return doc?._status === "published" || previousDoc?._status === "published";
 }
 
 export const revalidatePost: CollectionAfterChangeHook = async ({

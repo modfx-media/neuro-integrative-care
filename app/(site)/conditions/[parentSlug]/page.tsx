@@ -38,6 +38,8 @@ export async function generateMetadata({
   });
 }
 
+export const revalidate = 3600;
+
 export default async function ConditionPage({ params }: PageProps) {
   const { parentSlug } = await params;
   const condition = conditions.find((c) => c.slug === parentSlug);

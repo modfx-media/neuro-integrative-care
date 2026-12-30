@@ -196,6 +196,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/programs/virtual", metadataFallback);
 }
 
+export const revalidate = 3600;
+
 export default function VirtualProgramPage() {
   return (
     <CMSRoute path={"/programs/virtual"}>

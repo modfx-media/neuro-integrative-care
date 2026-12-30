@@ -14,6 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/brain-assessment/complete", metadataFallback);
 }
 
+export const revalidate = 3600;
+
 export default function BrainAssessmentCompletePage() {
   return (
     <CMSRoute path={"/brain-assessment/complete"}>

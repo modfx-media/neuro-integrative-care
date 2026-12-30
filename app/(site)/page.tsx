@@ -19,6 +19,8 @@ export async function generateMetadata() {
   return withCMSMetadata("/", siteMetadata);
 }
 
+export const revalidate = 3600;
+
 export default function Home() {
   return (
     <CMSRoute path="/">

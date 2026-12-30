@@ -95,6 +95,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/technology", metadataFallback);
 }
 
+export const revalidate = 3600;
+
 export default function TechnologyPage() {
   return (
     <CMSRoute path={"/technology"}>

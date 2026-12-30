@@ -188,6 +188,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/how-it-works", metadataFallback);
 }
 
+export const revalidate = 3600;
+
 export default function HowItWorksPage() {
   return (
     <CMSRoute path={"/how-it-works"}>

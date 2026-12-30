@@ -1,6 +1,7 @@
 import { draftMode } from "next/headers";
-import { getPayload } from "payload";
+import { getPayload, type Where } from "payload";
 import config from "@payload-config";
+import { cachedCmsRead } from "@/lib/cms/cache";
 import { cmsConfigured, withCMS } from "@/lib/cms/safe";
 import { normalizePath } from "@/lib/cms/path";
 import { withFeaturedImageQueryFallback } from "@/lib/cms/post-query";
@@ -28,6 +29,60 @@ export type RoutedContent = {
   };
 };
 
+function routedWhere(normalized: string, isDraft: boolean): Where {
+  const byPath: Where = { path: { equals: normalized } };
+  if (isDraft) return byPath;
+  return { and: [byPath, { _status: { equals: "published" } }] };
+}
+
+async function findRoutedContent(
+  normalized: string,
+  isDraft: boolean,
+): Promise<RoutedContent | null> {
+  const payload = await getPayload({ config });
+  const common = {
+    limit: 1,
+    depth: 2,
+    draft: isDraft,
+    overrideAccess: isDraft,
+  } as const;
+
+  const pages = await payload.find({
+    collection: "pages",
+    where: routedWhere(normalized, isDraft),
+    ...common,
+  });
+  const page = pages.docs[0];
+  if (page) {
+    return { collection: "pages", doc: page as RoutedContent["doc"] };
+  }
+
+  // depth 2 selects and populates featuredImage. A failure there used to be
+  // swallowed as "no document", which 404'd every CMS-only post.
+  const posts = await withFeaturedImageQueryFallback((query) =>
+    payload.find({
+      collection: "posts",
+      where: routedWhere(normalized, isDraft),
+      limit: common.limit,
+      draft: common.draft,
+      overrideAccess: common.overrideAccess,
+      depth: query.depth,
+      ...(query.select ? { select: query.select } : {}),
+    }),
+  );
+  const post = posts.docs[0];
+  if (post) {
+    return { collection: "posts", doc: post as RoutedContent["doc"] };
+  }
+
+  return null;
+}
+
+const cachedRoutedContent = cachedCmsRead(
+  "cms:routed-content",
+  (normalized: string) => findRoutedContent(normalized, false),
+);
+
 export async function queryRoutedContentByPath(
   path: string,
 ): Promise<RoutedContent | null> {
@@ -35,47 +90,13 @@ export async function queryRoutedContentByPath(
   if (!normalized) return null;
   if (!cmsConfigured()) return null;
 
-  return withCMS(async () => {
-    const payload = await getPayload({ config });
-    const draft = await draftMode();
-    const isDraft = draft.isEnabled;
-    const common = {
-      limit: 1,
-      depth: 2,
-      draft: isDraft,
-      overrideAccess: isDraft,
-    } as const;
-
-    const pages = await payload.find({
-      collection: "pages",
-      where: { path: { equals: normalized } },
-      ...common,
-    });
-    const page = pages.docs[0];
-    if (page) {
-      return { collection: "pages", doc: page as RoutedContent["doc"] };
-    }
-
-    // depth 2 selects and populates featuredImage. A failure there used to be
-    // swallowed as "no document", which 404'd every CMS-only post.
-    const posts = await withFeaturedImageQueryFallback((query) =>
-      payload.find({
-        collection: "posts",
-        where: { path: { equals: normalized } },
-        limit: common.limit,
-        draft: common.draft,
-        overrideAccess: common.overrideAccess,
-        depth: query.depth,
-        ...(query.select ? { select: query.select } : {}),
-      }),
-    );
-    const post = posts.docs[0];
-    if (post) {
-      return { collection: "posts", doc: post as RoutedContent["doc"] };
-    }
-
-    return null;
-  }, null);
+  // Draft reads are never cached. Reading draftMode outside the cache keeps
+  // preview requests live while published readers hit the tagged cache.
+  const draft = await draftMode();
+  if (draft.isEnabled) {
+    return withCMS(() => findRoutedContent(normalized, true), null);
+  }
+  return withCMS(() => cachedRoutedContent(normalized), null);
 }
 
 export type SitemapDoc = {
@@ -85,15 +106,17 @@ export type SitemapDoc = {
   meta?: { noIndex?: boolean; excludeFromSitemap?: boolean };
 };
 
-export async function querySitemapEntries(): Promise<SitemapDoc[]> {
-  if (!cmsConfigured()) return [];
-  return withCMS(async () => {
+const cachedSitemapEntries = cachedCmsRead(
+  "cms:sitemap-entries",
+  async (): Promise<SitemapDoc[]> => {
     const payload = await getPayload({ config });
     const [pages, posts] = await Promise.all([
       payload.find({
         collection: "pages",
         limit: 10000,
         depth: 0,
+        draft: false,
+        overrideAccess: false,
         where: {
           and: [
             { _status: { equals: "published" } },
@@ -105,6 +128,8 @@ export async function querySitemapEntries(): Promise<SitemapDoc[]> {
         collection: "posts",
         limit: 10000,
         depth: 0,
+        draft: false,
+        overrideAccess: false,
         where: {
           and: [
             { _status: { equals: "published" } },
@@ -128,34 +153,57 @@ export async function querySitemapEntries(): Promise<SitemapDoc[]> {
         sourceUpdatedAt: (doc as { sourceUpdatedAt?: string | null }).sourceUpdatedAt,
         meta: doc.meta as SitemapDoc["meta"],
       }));
-  }, []);
+  },
+);
+
+export async function querySitemapEntries(): Promise<SitemapDoc[]> {
+  if (!cmsConfigured()) return [];
+  return withCMS(() => cachedSitemapEntries(), []);
 }
 
-export async function getHeaderNavItems() {
-  if (!cmsConfigured()) return [] as { label: string; href: string }[];
-  return withCMS(async () => {
+type NavItem = { label: string; href: string };
+
+const cachedHeaderNavItems = cachedCmsRead(
+  "cms:header-nav-items",
+  async (): Promise<NavItem[]> => {
     const payload = await getPayload({ config });
-    const header = await payload.findGlobal({ slug: "header" });
+    const header = await payload.findGlobal({
+      slug: "header",
+      draft: false,
+      overrideAccess: false,
+    });
     const items = (header as { navItems?: { label?: string; href?: string }[] })
       .navItems;
     return (items ?? []).filter(
-      (item): item is { label: string; href: string } =>
-        Boolean(item.label && item.href),
+      (item): item is NavItem => Boolean(item.label && item.href),
     );
-  }, [] as { label: string; href: string }[]);
+  },
+);
+
+export async function getHeaderNavItems(): Promise<NavItem[]> {
+  if (!cmsConfigured()) return [] as NavItem[];
+  return withCMS(() => cachedHeaderNavItems(), [] as NavItem[]);
 }
 
-export async function getFooterQuickLinks() {
-  if (!cmsConfigured()) return [] as { label: string; href: string }[];
-  return withCMS(async () => {
+const cachedFooterQuickLinks = cachedCmsRead(
+  "cms:footer-quick-links",
+  async (): Promise<NavItem[]> => {
     const payload = await getPayload({ config });
-    const footer = await payload.findGlobal({ slug: "footer" });
+    const footer = await payload.findGlobal({
+      slug: "footer",
+      draft: false,
+      overrideAccess: false,
+    });
     const items = (
       footer as { quickLinks?: { label?: string; href?: string }[] }
     ).quickLinks;
     return (items ?? []).filter(
-      (item): item is { label: string; href: string } =>
-        Boolean(item.label && item.href),
+      (item): item is NavItem => Boolean(item.label && item.href),
     );
-  }, [] as { label: string; href: string }[]);
+  },
+);
+
+export async function getFooterQuickLinks(): Promise<NavItem[]> {
+  if (!cmsConfigured()) return [] as NavItem[];
+  return withCMS(() => cachedFooterQuickLinks(), [] as NavItem[]);
 }

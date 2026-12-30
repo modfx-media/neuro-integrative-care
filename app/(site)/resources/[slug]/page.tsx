@@ -11,7 +11,7 @@ import { withCMSMetadata } from "@/lib/cms/metadata";
 
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 export function generateStaticParams() {
   return resourceGuides.map((guide) => ({ slug: guide.slug }));
 }

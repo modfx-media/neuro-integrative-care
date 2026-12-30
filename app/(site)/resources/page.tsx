@@ -25,6 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/resources", metadataFallback);
 }
 
+export const revalidate = 3600;
+
 export default function ResourcesHubPage() {
   return (
     <CMSRoute path={"/resources"}>

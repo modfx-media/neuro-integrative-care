@@ -71,6 +71,8 @@ export async function generateMetadata({
   });
 }
 
+export const revalidate = 3600;
+
 export default async function CityConditionPage({ params }: PageProps) {
   const { parentSlug, subSlug, city: citySlug } = await params;
   const found = findAll(parentSlug, subSlug, citySlug);

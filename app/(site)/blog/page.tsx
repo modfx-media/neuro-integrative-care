@@ -13,7 +13,7 @@ import { getCmsPublishedPosts } from "@/lib/cms/listed-posts";
 
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const PAGE_URL = `${SITE_URL}/blog`;
 
 const metadataFallback: Metadata = {

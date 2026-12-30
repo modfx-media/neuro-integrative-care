@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Reveal from "@/components/Reveal";
 import BrainAssessmentButton from "@/components/BrainAssessmentButton";
+import AssessmentErrorCopy from "@/components/AssessmentErrorCopy";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 
@@ -10,18 +12,18 @@ const metadataFallback: Metadata = {
   robots: { index: false, follow: false },
 };
 
+export const revalidate = 3600;
+
+const EXPIRED_COPY =
+  "That link has expired. Book a free discovery call and the clinic can get you a fresh session.";
+const FALLBACK_COPY =
+  "Something went wrong starting your session. Book a free discovery call, or call the office if you need help right away.";
+
 export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/brain-assessment/error", metadataFallback);
 }
 
-export default async function BrainAssessmentErrorPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error_msg?: string }>;
-}) {
-  const { error_msg } = await searchParams;
-  const expired = error_msg?.toLowerCase().includes("expired");
-
+export default function BrainAssessmentErrorPage() {
   return (
     <CMSRoute path={"/brain-assessment/error"}>
     <section className="bg-paper py-28 lg:py-36">
@@ -38,9 +40,9 @@ export default async function BrainAssessmentErrorPage({
           </h1>
         </Reveal>
         <Reveal as="p" delay={160} className="mt-6 text-lg leading-relaxed text-muted">
-          {expired
-            ? "That link has expired. Book a free discovery call and the clinic can get you a fresh session."
-            : "Something went wrong starting your session. Book a free discovery call, or call the office if you need help right away."}
+          <Suspense fallback={FALLBACK_COPY}>
+            <AssessmentErrorCopy expiredCopy={EXPIRED_COPY} fallbackCopy={FALLBACK_COPY} />
+          </Suspense>
         </Reveal>
         <Reveal delay={240} className="mt-10">
           <BrainAssessmentButton />

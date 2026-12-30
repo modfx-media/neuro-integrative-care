@@ -1,5 +1,6 @@
 import type { GlobalConfig } from "payload";
 import { authenticated } from "../collections/access";
+import { revalidateCmsGlobal } from "../collections/revalidateCms";
 
 const navItemFields = [
   { name: "label", type: "text" as const },
@@ -8,6 +9,7 @@ const navItemFields = [
 
 export const Header: GlobalConfig = {
   slug: "header",
+  hooks: { afterChange: [revalidateCmsGlobal] },
   access: {
     read: () => true,
     update: authenticated,
@@ -23,6 +25,7 @@ export const Header: GlobalConfig = {
 
 export const Footer: GlobalConfig = {
   slug: "footer",
+  hooks: { afterChange: [revalidateCmsGlobal] },
   access: {
     read: () => true,
     update: authenticated,
@@ -46,6 +49,7 @@ export const Footer: GlobalConfig = {
 
 export const SiteSettings: GlobalConfig = {
   slug: "site-settings",
+  hooks: { afterChange: [revalidateCmsGlobal] },
   label: "Site Settings",
   access: {
     read: () => true,
