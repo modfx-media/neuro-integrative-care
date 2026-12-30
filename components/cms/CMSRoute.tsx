@@ -1,6 +1,8 @@
 import { draftMode } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 import type { ReactNode } from "react";
 import { queryRoutedContentByPath } from "@/lib/cms/query";
+import { markFallbackRenderUncached } from "@/lib/cms/safe";
 import LivePreviewListener from "@/components/cms/LivePreviewListener";
 import RenderRoutedContent from "@/components/cms/RenderRoutedContent";
 
@@ -13,10 +15,22 @@ export default async function CMSRoute({
   children: ReactNode;
   standalone?: boolean;
 }) {
-  const [routed, draft] = await Promise.all([
-    queryRoutedContentByPath(path),
-    draftMode(),
-  ]);
+  const draft = await draftMode();
+
+  let routed: Awaited<ReturnType<typeof queryRoutedContentByPath>> = null;
+  try {
+    routed = await queryRoutedContentByPath(path);
+  } catch (error) {
+    unstable_rethrow(error);
+    // CMS-only routes must not turn a lookup error into notFound(): that
+    // would cache a 404. Designed pages keep their coded UI for this request
+    // only, after connection(), so ISR regeneration fails and the last good
+    // page stays up.
+    if (standalone) throw error;
+    console.error("[cms]", error);
+    await markFallbackRenderUncached();
+    return children;
+  }
 
   if (!routed) return children;
 

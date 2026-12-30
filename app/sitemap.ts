@@ -126,6 +126,8 @@ function hardcodedSitemap(): MetadataRoute.Sitemap {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries = hardcodedSitemap();
+  // Strict CMS read: runtime failures throw so the previous sitemap is kept.
+  // During `next build`, querySitemapEntries may return [] if the DB is down.
   const cmsDocs = await querySitemapEntries();
   if (!cmsDocs.length) return entries;
 
