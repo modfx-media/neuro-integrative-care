@@ -68,7 +68,7 @@ const patientStoryInputs: PatientStoryInput[] = [
     slug: "richard",
     patientName: "Richard",
     headline: "Ex-military; inflammation and toxins resolved, now in maintenance.",
-    body: "Full case journey pending, request expanded detail from client before publishing in full.",
+    body: "",
   },
   {
     slug: "janice",
@@ -93,7 +93,7 @@ const patientStoryInputs: PatientStoryInput[] = [
     slug: "beakram",
     patientName: "Beakram",
     headline: "Out-of-town regenerative patient; flies in from Washington.",
-    body: "Full case journey pending, request expanded detail from client before publishing in full.",
+    body: "",
   },
 ];
 
