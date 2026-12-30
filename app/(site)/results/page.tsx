@@ -300,7 +300,7 @@ export default async function ResultsPage() {
                           Cross-sector case
                         </p>
                       )}
-                      {isIncomplete && (
+                      {false && isIncomplete && (
                         <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-amber/40 bg-amber-soft/60 px-3 py-1 font-mono font-medium text-[12px] uppercase tracking-[0.14em] text-ink">
                           <span
                             aria-hidden="true"
@@ -322,7 +322,7 @@ export default async function ResultsPage() {
                             : "text-muted"
                         }`}
                       >
-                        {story.body}
+                        {story.body ? story.body : null}
                       </p>
 
                       {callouts.length > 0 && (
@@ -378,24 +378,6 @@ export default async function ResultsPage() {
             </p>
           </Reveal>
 
-          <Reveal delay={80} className="mt-10">
-            <div
-              role="note"
-              className="inline-flex items-center gap-3 rounded-full border border-amber-b/40 bg-ink-2 px-4 py-2 text-[12px] tracking-tight text-paper/80"
-            >
-              <span
-                aria-hidden="true"
-                className="inline-block h-2 w-2 rounded-full bg-amber-b"
-              />
-              <span className="font-mono uppercase tracking-[0.14em] text-amber-b">
-                Draft
-              </span>
-              <span>
-                Full stat set + underlying qEEG comparison reports pending from
-                Dr. Santucci.
-              </span>
-            </div>
-          </Reveal>
 
           <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {AGGREGATE_MEASURES.map((m) => (
