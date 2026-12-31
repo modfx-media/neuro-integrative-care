@@ -1,7 +1,7 @@
 import type { CollectionConfig } from "payload";
 import { authenticated, authenticatedOrPublished } from "./access";
 import { layoutBlocks } from "./blocks";
-import { blogPathFromSlug, uniqueEmptyToNull } from "./hooks";
+import { blogPathFromSlug, canonicalizePostSlugHook, uniqueEmptyToNull } from "./hooks";
 import { revalidatePost, revalidatePostDelete } from "./revalidatePost";
 import { previewFromPath } from "@/lib/cms/preview";
 
@@ -45,7 +45,7 @@ export const Posts: CollectionConfig = {
       unique: true,
       index: true,
       admin: { position: "sidebar" },
-      hooks: { beforeValidate: [uniqueEmptyToNull] },
+      hooks: { beforeValidate: [uniqueEmptyToNull, canonicalizePostSlugHook] },
     },
     {
       name: "path",

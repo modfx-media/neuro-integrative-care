@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { withPayload } from "@payloadcms/next/withPayload";
+import { BLOG_SLUG_REDIRECTS } from "./lib/cms/post-slug";
 
 const nextConfig: NextConfig = {
   serverExternalPackages: [
@@ -16,6 +17,10 @@ const nextConfig: NextConfig = {
       { source: "/start-here", destination: "/start", permanent: true },
       { source: "/home2", destination: "/about/dr-thomas-santucci", permanent: true },
       { source: "/about", destination: "/about/dr-thomas-santucci", permanent: true },
+      ...BLOG_SLUG_REDIRECTS.map((redirect) => ({
+        ...redirect,
+        permanent: true,
+      })),
     ];
   },
 };
