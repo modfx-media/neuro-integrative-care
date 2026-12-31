@@ -9,6 +9,7 @@ import BrainAssessmentButton from "@/components/BrainAssessmentButton";
 import { SITE_URL } from "@/lib/site";
 import CMSRoute from "@/components/cms/CMSRoute";
 import { withCMSMetadata } from "@/lib/cms/metadata";
+import { canonicalizePostSlug, decodeSlug } from "@/lib/cms/post-slug";
 
 
 
@@ -29,7 +30,8 @@ interface PageProps {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug: rawSlug } = await params;
+  const slug = canonicalizePostSlug(decodeSlug(rawSlug)) || decodeSlug(rawSlug);
   const post = findBlogPost(slug);
   if (!post) return withCMSMetadata(`/blog/${slug}`, {});
   return withCMSMetadata(`/blog/${slug}`, {
@@ -49,7 +51,8 @@ export async function generateMetadata({
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
-  const { slug } = await params;
+  const { slug: rawSlug } = await params;
+  const slug = canonicalizePostSlug(decodeSlug(rawSlug)) || decodeSlug(rawSlug);
   const post = findBlogPost(slug);
   if (!post) {
     // CMS-only post (created in Payload, not in content/blog): render it from

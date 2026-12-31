@@ -17,6 +17,7 @@ import { normalizePath } from "./lib/cms/path";
 import { scheduledPublishPlugin } from "./scheduled-publish";
 import { blobUniqueClientUploads } from "./lib/cms/blob-unique-upload";
 import { payloadSchemaPushEnabled } from "./lib/cms/schema-push";
+import { repairPostSlugs } from "./lib/cms/repair-post-slugs";
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
@@ -95,6 +96,13 @@ export default buildConfig({
   globals: [Header, Footer, SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
+  onInit: async (payload) => {
+    try {
+      await repairPostSlugs(payload);
+    } catch (error) {
+      payload.logger.error({ err: error, msg: "[cms] post slug repair failed" });
+    }
+  },
   serverURL: getServerURL(),
   cors: getCorsOrigins(),
   csrf: getCorsOrigins(),

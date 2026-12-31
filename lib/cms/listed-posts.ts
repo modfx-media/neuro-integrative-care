@@ -5,6 +5,7 @@ import { withFeaturedImageQueryFallback } from "@/lib/cms/post-query";
 import { cachedCmsRead } from "@/lib/cms/cache";
 import { cmsConfigured, withCMS } from "@/lib/cms/safe";
 import { contentImageAlt } from "@/lib/seo";
+import { canonicalizePostSlug } from "@/lib/cms/post-slug";
 
 export type CmsListedPost = {
   slug: string;
@@ -71,7 +72,7 @@ const cachedPublishedPosts = cachedCmsRead(
         const mi = cmsImage(d.meta?.image);
         const image = fi?.url ?? mi?.url ?? null;
         return {
-          slug: d.slug ?? "",
+          slug: canonicalizePostSlug(d.slug ?? ""),
           title: d.title ?? "",
           excerpt: d.excerpt ?? d.meta?.description ?? "",
           image: image ?? DEFAULT_BLOG_CARD_IMAGE,

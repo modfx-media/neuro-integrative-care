@@ -5,6 +5,10 @@ import { cachedCmsRead } from "@/lib/cms/cache";
 import { cmsConfigured, withCMS } from "@/lib/cms/safe";
 import { normalizePath } from "@/lib/cms/path";
 import { withFeaturedImageQueryFallback } from "@/lib/cms/post-query";
+import {
+  blogPathFromPostSlug,
+  cmsLookupPathsForBlog,
+} from "@/lib/cms/post-slug";
 
 export type RoutedContent = {
   collection: "pages" | "posts";
@@ -57,22 +61,28 @@ async function findRoutedContent(
     return { collection: "pages", doc: page as RoutedContent["doc"] };
   }
 
-  // depth 2 selects and populates featuredImage. A failure there used to be
-  // swallowed as "no document", which 404'd every CMS-only post.
-  const posts = await withFeaturedImageQueryFallback((query) =>
-    payload.find({
-      collection: "posts",
-      where: routedWhere(normalized, isDraft),
-      limit: common.limit,
-      draft: common.draft,
-      overrideAccess: common.overrideAccess,
-      depth: query.depth,
-      ...(query.select ? { select: query.select } : {}),
-    }),
-  );
-  const post = posts.docs[0];
-  if (post) {
-    return { collection: "posts", doc: post as RoutedContent["doc"] };
+  const lookupPaths = normalized.startsWith("/blog/")
+    ? cmsLookupPathsForBlog(normalized)
+    : [normalized];
+
+  for (const lookupPath of lookupPaths) {
+    // depth 2 selects and populates featuredImage. A failure there used to be
+    // swallowed as "no document", which 404'd every CMS-only post.
+    const posts = await withFeaturedImageQueryFallback((query) =>
+      payload.find({
+        collection: "posts",
+        where: routedWhere(lookupPath, isDraft),
+        limit: common.limit,
+        draft: common.draft,
+        overrideAccess: common.overrideAccess,
+        depth: query.depth,
+        ...(query.select ? { select: query.select } : {}),
+      }),
+    );
+    const post = posts.docs[0];
+    if (post) {
+      return { collection: "posts", doc: post as RoutedContent["doc"] };
+    }
   }
 
   return null;
@@ -88,15 +98,18 @@ export async function queryRoutedContentByPath(
 ): Promise<RoutedContent | null> {
   const normalized = normalizePath(path);
   if (!normalized) return null;
+  const lookupPath = normalized.startsWith("/blog/")
+    ? blogPathFromPostSlug(normalized)
+    : normalized;
   if (!cmsConfigured()) return null;
 
   // Draft reads are never cached. Reading draftMode outside the cache keeps
   // preview requests live while published readers hit the tagged cache.
   const draft = await draftMode();
   if (draft.isEnabled) {
-    return withCMS(() => findRoutedContent(normalized, true), null);
+    return withCMS(() => findRoutedContent(lookupPath, true), null);
   }
-  return withCMS(() => cachedRoutedContent(normalized), null);
+  return withCMS(() => cachedRoutedContent(lookupPath), null);
 }
 
 export type SitemapDoc = {
@@ -148,7 +161,10 @@ const cachedSitemapEntries = cachedCmsRead(
         return Boolean(doc.path);
       })
       .map((doc) => ({
-        path: doc.path as string | null | undefined,
+        path:
+          typeof doc.path === "string" && doc.path.startsWith("/blog/")
+            ? blogPathFromPostSlug(doc.path)
+            : (doc.path as string | null | undefined),
         updatedAt: doc.updatedAt,
         sourceUpdatedAt: (doc as { sourceUpdatedAt?: string | null }).sourceUpdatedAt,
         meta: doc.meta as SitemapDoc["meta"],
